@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/37019773/README.md)
 # 🏆 안 하고 뭐해? AI 공모전 (@smile_aicontest) — 카드형 공모전 보드 + 🏮 소원 공모전 마을
 
 `@smile_aicontest` · `smilejini07` 방문자를 위한 **무료 정적 웹 앱**이에요.
