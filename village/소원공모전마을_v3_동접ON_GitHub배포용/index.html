@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="안 하고 뭐해? AI 공모전 — @smile_aicontest가 매일 찾아 검증한 AI 공모전을 마감 임박순 카드로 한눈에. 3D 소원 공모전 마을에서 소원등도 띄워 보세요.">
+<title>안 하고 뭐해? AI 공모전 · @smile_aicontest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FAF8F4; --surface:#FFFFFF; --surface-2:#F4EFE6; --ink:#121826; --ink-2:#283044;
+  --muted:#6B7280; --line:#ECE4D6; --line-2:#F1ECE1;
+  --amber:#F59E0B; --amber-deep:#B45309; --amber-soft:#FFF4DE;
+  --coral:#E8552F; --coral-soft:#FFE9E1; --blue:#2563EB; --blue-soft:#E8F0FF;
+  --purple:#7C3AED; --purple-soft:#F1EAFE; --teal:#0D9488; --teal-soft:#E3F6F3;
+  --green:#0F8B5D; --green-soft:#E3F5EC;
+  --shadow:0 1px 2px rgba(18,24,38,.04), 0 8px 24px -12px rgba(18,24,38,.14);
+  --shadow-lg:0 24px 60px -24px rgba(18,24,38,.35);
+  --radius:22px;
+  --font:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+  --serif:'Nanum Myeongjo','Noto Serif KR','Apple SD Gothic Neo',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; color:var(--ink); font-family:var(--font); line-height:1.55; -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 460px at 92% -10%, rgba(245,158,11,.18), transparent 62%),
+    radial-gradient(760px 420px at -4% 2%, rgba(232,85,47,.09), transparent 60%),
+    radial-gradient(700px 500px at 50% 30%, rgba(124,58,237,.045), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;}
+a{color:inherit;}
+[hidden]{display:none !important;}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:8px;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;}
+
+/* ---------- header ---------- */
+.site-head{position:relative;z-index:5;}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:8px;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;text-decoration:none;overflow:hidden;}
+.brand-mark{width:40px;height:40px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;font-size:21px;background:linear-gradient(140deg,#FFD58A,#F59E0B 55%,#E8552F);box-shadow:0 8px 18px -8px rgba(232,85,47,.55),inset 0 1px 0 rgba(255,255,255,.55);}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0;overflow:hidden;}
+.brand-txt b{font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand-txt small{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.01em;white-space:nowrap;}
+.head-nav{display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+.head-link{display:none;align-items:center;gap:5px;height:36px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink-2);text-decoration:none;background:rgba(255,255,255,.7);border:1px solid var(--line);transition:.18s;}
+.head-link:hover{background:#fff;border-color:#E2D6BE;transform:translateY(-1px);}
+.head-cta{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;background:var(--ink);color:#FFF6E4;font-size:12.8px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(18,24,38,.7);transition:.18s;}
+.head-cta:hover{transform:translateY(-1px);background:#1b2334;}
+@media(min-width:900px){ .head-link{display:inline-flex;} }
+
+/* ---------- hero ---------- */
+.hero{padding:26px 0 8px;}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:stretch;}
+@media(min-width:980px){ .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:34px;} }
+.hero-copy{padding:10px 0 4px;min-width:0;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink-2);box-shadow:var(--shadow);}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.18);animation:pulseDot 2.4s ease-in-out infinite;}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.16);}50%{box-shadow:0 0 0 7px rgba(245,158,11,.05);}}
+h1.hero-title{margin:16px 0 12px;font-size:clamp(30px,5.4vw,52px);font-weight:900;line-height:1.12;letter-spacing:-.045em;word-break:keep-all;}
+h1.hero-title .hl{position:relative;white-space:nowrap;z-index:1;}
+h1.hero-title .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:6%;height:30%;background:linear-gradient(90deg,rgba(245,158,11,.55),rgba(232,85,47,.28));z-index:-1;border-radius:6px;transform:rotate(-.6deg);}
+.hero-sub{margin:0 0 16px;font-size:15.5px;line-height:1.7;color:#4B5563;max-width:560px;word-break:keep-all;}
+.hero-sub b{color:var(--ink);font-weight:800;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.stat{display:inline-flex;align-items:baseline;gap:5px;padding:7px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12.3px;font-weight:600;color:var(--muted);}
+.stat b{font-size:15px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.stat.hot b{color:var(--coral);}
+.social-row{display:flex;flex-wrap:wrap;gap:8px;}
+.social{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid var(--line);font-size:12.3px;font-weight:700;color:var(--ink-2);text-decoration:none;transition:.18s;}
+.social span{font-size:14px;line-height:1;}
+.social:hover{background:#fff;border-color:#E2D2B4;color:var(--ink);transform:translateY(-1px);box-shadow:var(--shadow);}
+
+/* village hero card */
+.village-hero{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  padding:26px 26px 24px;border-radius:28px;text-decoration:none;color:#FFF6E4;
+  background:
+    radial-gradient(120% 90% at 88% 0%, rgba(245,158,11,.42), transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(124,58,237,.42), transparent 60%),
+    linear-gradient(155deg,#1b2440 0%,#121826 55%,#0b1020 100%);
+  box-shadow:0 30px 60px -28px rgba(18,24,38,.65), inset 0 1px 0 rgba(255,255,255,.08);
+  min-height:300px;isolation:isolate;transition:transform .25s ease, box-shadow .25s ease;
+}
+.village-hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.75;pointer-events:none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 28% 8%, #ffe4b0 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 46% 24%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 62% 10%, #ffd58a 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 78% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 90% 14%, #ffe4b0 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 8% 46%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 68% 42%, #ffd58a 50%, transparent 51%);
+  animation:twinkle 5.5s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.45;}to{opacity:.95;}}
+.village-hero::after{
+  content:"";position:absolute;right:-70px;bottom:-90px;width:300px;height:300px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(255,190,100,.34),rgba(255,150,90,.08) 48%,transparent 70%);
+  animation:glowBreath 6s ease-in-out infinite;
+}
+@keyframes glowBreath{0%,100%{transform:scale(1);opacity:.85;}50%{transform:scale(1.12);opacity:1;}}
+.village-hero:hover{transform:translateY(-3px);box-shadow:0 38px 70px -28px rgba(18,24,38,.75), inset 0 1px 0 rgba(255,255,255,.1);}
+.vh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.vh-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(245,158,11,.18);border:1px solid rgba(255,205,130,.4);font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#FFE2B0;}
+.vh-new{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#121826;background:linear-gradient(135deg,#FFD58A,#F59E0B);padding:5px 10px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(245,158,11,.7);}
+.vh-lantern{font-size:46px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,170,80,.9));animation:lanternFloat 4.2s ease-in-out infinite;width:max-content;}
+@keyframes lanternFloat{0%,100%{transform:translateY(4px) rotate(-3deg);}50%{transform:translateY(-8px) rotate(3deg);}}
+.vh-title{margin:2px 0 0;font-size:clamp(23px,2.6vw,30px);font-weight:900;line-height:1.24;letter-spacing:-.035em;color:#FFF8EA;word-break:keep-all;text-shadow:0 4px 24px rgba(0,0,0,.35);}
+.vh-title em{font-style:normal;color:#FFD08A;}
+.vh-sub{margin:8px 0 0;font-size:13px;line-height:1.62;color:rgba(255,240,218,.78);word-break:keep-all;}
+.vh-cta{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:17px;background:linear-gradient(135deg,#FFE3AB 0%,#F8B34A 45%,#F59E0B 100%);color:#2A1503;font-size:15.5px;font-weight:900;letter-spacing:-.02em;box-shadow:0 16px 34px -14px rgba(245,158,11,.9),inset 0 1px 0 rgba(255,255,255,.65);transition:filter .2s, transform .15s;}
+.village-hero:hover .vh-cta{filter:brightness(1.05);}
+.village-hero:active .vh-cta{transform:scale(.985);}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:40;margin-top:22px;background:rgba(250,248,244,.86);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-top:1px solid rgba(236,228,214,.7);border-bottom:1px solid var(--line);}
+.toolbar-in{max-width:1240px;margin:0 auto;padding:12px 20px 11px;display:flex;flex-direction:column;gap:10px;}
+.tb-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.searchbox{position:relative;flex:1 1 240px;min-width:0;}
+.searchbox input{width:100%;height:46px;border-radius:15px;border:1px solid var(--line);background:#fff;padding:0 44px 0 42px;font-family:inherit;font-size:14.5px;font-weight:600;color:var(--ink);box-shadow:var(--shadow);outline:none;transition:.18s;}
+.searchbox input::placeholder{color:#9CA3AF;font-weight:500;}
+.searchbox input:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.16);}
+.searchbox .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.65;pointer-events:none;}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:var(--surface-2);color:var(--muted);font-size:12px;cursor:pointer;display:none;}
+.searchbox.has-q .search-clear{display:block;}
+.sort-seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);gap:2px;}
+.sort-seg button{border:0;background:transparent;height:36px;padding:0 13px;border-radius:11px;font-size:12.6px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.16s;}
+.sort-seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -2px rgba(18,24,38,.2);}
+.closed-toggle{display:inline-flex;align-items:center;gap:8px;font-size:12.4px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap;}
+.closed-toggle input{position:absolute;opacity:0;pointer-events:none;}
+.closed-toggle .sw{width:38px;height:22px;border-radius:999px;background:#DDD6C8;position:relative;transition:.18s;flex:0 0 auto;}
+.closed-toggle .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.18s;}
+.closed-toggle input:checked + .sw{background:var(--ink);}
+.closed-toggle input:checked + .sw::after{transform:translateX(16px);}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:800;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:.16s;box-shadow:0 1px 2px rgba(18,24,38,.03);}
+.chip small{font-size:11.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;}
+.chip:hover{border-color:#E0CFAE;transform:translateY(-1px);}
+.chip.on{background:var(--ink);color:#FFF6E4;border-color:var(--ink);box-shadow:0 8px 18px -10px rgba(18,24,38,.7);}
+.chip.on small{color:#FFD58A;}
+.chip.chip-hot.on{background:linear-gradient(135deg,#E8552F,#C2410C);border-color:transparent;}
+
+/* ---------- results bar ---------- */
+.results-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 12px;font-size:12.8px;color:var(--muted);font-weight:600;}
+.results-bar b{color:var(--ink);font-weight:900;}
+.results-bar .base-date{font-size:11.8px;color:#9CA3AF;text-align:right;}
+
+/* ---------- card grid ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:12px;}
+@media(min-width:680px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;} }
+@media(min-width:1160px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;} }
+.card{
+  position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;
+  padding:18px 18px 15px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow);cursor:pointer;text-align:left;font:inherit;color:inherit;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  animation:cardIn .38s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.card:hover{transform:translateY(-3px);border-color:#E3C98E;box-shadow:0 18px 36px -18px rgba(18,24,38,.3), 0 0 0 3px rgba(245,158,11,.09);}
+.card:active{transform:translateY(-1px) scale(.995);}
+.card.is-closed{opacity:.62;filter:saturate(.55);}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.cat{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.01em;white-space:nowrap;background:var(--amber-soft);color:var(--amber-deep);}
+.cat.c-img{background:var(--blue-soft);color:#1D4ED8;}
+.cat.c-mus{background:var(--purple-soft);color:#5B21B6;}
+.cat.c-lit{background:var(--teal-soft);color:#0F766E;}
+.cat.c-dev{background:var(--green-soft);color:#047857;}
+.cat.c-etc{background:#F0EEEA;color:#57534E;}
+.dday{flex:0 0 auto;font-size:11.8px;font-weight:900;letter-spacing:.02em;padding:4px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.dday.calm{background:var(--amber-soft);color:var(--amber-deep);}
+.dday.soon{background:var(--coral-soft);color:#C2410C;}
+.dday.today{background:linear-gradient(135deg,#F97316,#E8552F);color:#fff;box-shadow:0 6px 14px -6px rgba(232,85,47,.7);}
+.dday.closed{background:#EFECE6;color:#8A8478;}
+.card h3{margin:0;font-size:17px;font-weight:900;line-height:1.38;letter-spacing:-.025em;word-break:keep-all;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card .host{margin:0;font-size:12.2px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card .prize{margin:2px 0 0;font-size:13.6px;font-weight:800;line-height:1.45;color:#8A4B08;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.card .prize::before{content:"💰 ";}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;}
+.tag{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:7px;font-size:11px;font-weight:800;white-space:nowrap;}
+.tag.t-all{background:var(--coral-soft);color:#C2410C;}
+.tag.t-k12{background:var(--blue-soft);color:#1D4ED8;}
+.tag.t-univ{background:var(--purple-soft);color:#6D28D9;}
+.tag.t-region{background:var(--teal-soft);color:#0F766E;}
+.tag.t-free{background:var(--green-soft);color:#047857;}
+.tag.t-paid{background:#F3F1EC;color:#78716C;}
+.card-foot{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.card-foot .ddl{font-size:12px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-foot .more{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--amber-deep);white-space:nowrap;}
+.empty{padding:56px 20px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--radius);background:rgba(255,255,255,.6);font-size:14px;font-weight:600;line-height:1.8;}
+.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px;}
+
+/* ---------- footer ---------- */
+.site-foot{margin-top:34px;border-top:1px solid var(--line);padding:28px 0 110px;}
+.foot-grid{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:18px;}
+.foot-brand{max-width:460px;font-size:12.6px;line-height:1.7;color:var(--muted);word-break:keep-all;}
+.foot-brand b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em;}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px;}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;padding:0;}
+@media(min-width:720px){ .modal{align-items:center;padding:28px;} }
+.modal-backdrop{position:absolute;inset:0;background:rgba(12,16,28,.56);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-card{position:relative;width:100%;max-width:760px;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:26px 26px 0 0;box-shadow:var(--shadow-lg);animation:sheetUp .32s cubic-bezier(.2,.9,.3,1);overflow:hidden;}
+@media(min-width:720px){ .modal-card{border-radius:26px;max-height:88dvh;animation:popIn .26s cubic-bezier(.2,.9,.3,1);} }
+@keyframes sheetUp{from{transform:translateY(6%);opacity:.5;}to{transform:none;opacity:1;}}
+@keyframes popIn{from{transform:translateY(10px) scale(.98);opacity:0;}to{transform:none;opacity:1;}}
+.modal-head{position:relative;padding:22px 22px 16px;background:#fff;border-bottom:1px solid var(--line);}
+.modal-head .bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:8px;padding-right:44px;}
+.modal-close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:15px;font-weight:800;cursor:pointer;transition:.16s;}
+.modal-close:hover{background:var(--surface-2);}
+.modal-head h2{margin:0 0 4px;font-size:clamp(19px,2.6vw,24px);font-weight:900;line-height:1.32;letter-spacing:-.03em;word-break:keep-all;}
+.modal-head .m-host{margin:0;font-size:13px;font-weight:600;color:var(--muted);}
+.modal-body{overflow-y:auto;padding:18px 22px 20px;display:flex;flex-direction:column;gap:14px;}
+.m-summary{margin:0;font-size:14px;line-height:1.72;color:var(--ink-2);word-break:keep-all;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;}
+.info-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+@media(min-width:620px){ .info-grid{grid-template-columns:1fr 1fr;} }
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;min-width:0;}
+.info.wide{grid-column:1/-1;}
+.info b{display:flex;align-items:center;gap:6px;font-size:11.8px;font-weight:800;letter-spacing:.02em;color:var(--amber-deep);margin-bottom:5px;}
+.info p{margin:0;font-size:13.4px;line-height:1.62;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere;}
+.info .dday{margin-left:4px;}
+.tips{background:linear-gradient(160deg,#FFF8EA,#FFF3DC);border:1px solid #F5DFB2;border-radius:16px;padding:14px 15px;}
+.tips b{display:flex;align-items:center;gap:6px;font-size:12.4px;font-weight:900;color:#8A4B08;margin-bottom:7px;}
+.tips ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.tips li{position:relative;padding-left:18px;font-size:13.3px;line-height:1.6;color:#5C3A10;word-break:keep-all;}
+.tips li::before{content:"✦";position:absolute;left:0;top:0;color:var(--amber);font-size:12px;}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px calc(16px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 16px;border-radius:15px;border:0;font-size:13.6px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap;transition:.16s;}
+.btn:active{transform:scale(.98);}
+.btn-primary{flex:1 1 200px;background:var(--ink);color:#FFF6E4;box-shadow:0 12px 24px -14px rgba(18,24,38,.8);}
+.btn-primary:hover{background:#1c2538;}
+.btn-amber{flex:1 1 200px;background:linear-gradient(135deg,#FFE3AB,#F8B34A 45%,#F59E0B);color:#2A1503;box-shadow:0 12px 24px -14px rgba(245,158,11,.9);}
+.btn-amber:hover{filter:brightness(1.04);}
+.btn-ghost{flex:0 1 auto;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);}
+.btn-ghost:hover{background:#EFE8DA;}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:200;padding:11px 18px;border-radius:999px;background:var(--ink);color:#FFF6E4;font-size:13px;font-weight:700;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- pass frequency mini player ---------- */
+.freq-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:110;display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 15px 0 12px;border-radius:999px;border:1px solid rgba(245,158,11,.55);background:linear-gradient(145deg,#1b2440,#121826);color:#FFF3DC;font-size:12.8px;font-weight:800;cursor:pointer;box-shadow:0 16px 34px -16px rgba(18,24,38,.8), 0 0 0 5px rgba(245,158,11,.1);transition:.18s;}
+.freq-fab:hover{transform:translateY(-2px);}
+.freq-fab .ringwrap{position:relative;width:22px;height:22px;display:grid;place-items:center;flex:0 0 auto;}
+.freq-fab .ringwrap i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,205,120,.7);opacity:0;}
+.freq-fab.playing .ringwrap i{animation:ringOut 2.2s ease-out infinite;}
+.freq-fab.playing .ringwrap i:nth-child(2){animation-delay:.75s;}
+.freq-fab.playing .ringwrap i:nth-child(3){animation-delay:1.5s;}
+@keyframes ringOut{0%{transform:scale(.35);opacity:.9;}100%{transform:scale(1.65);opacity:0;}}
+.freq-panel{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:111;width:min(320px,calc(100vw - 32px));padding:16px;border-radius:22px;background:linear-gradient(165deg,#1d2742,#121826 60%,#0d1222);color:#FFF3DC;border:1px solid rgba(255,205,130,.28);box-shadow:0 30px 60px -20px rgba(10,14,26,.75);animation:popIn .22s ease;}
+.fp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.fp-head b{font-size:14px;font-weight:900;letter-spacing:-.02em;color:#FFF6E4;}
+.fp-head span{font-size:11px;color:#FFD58A;font-weight:700;}
+.fp-sub{margin:0 0 12px;font-size:11.4px;line-height:1.55;color:rgba(255,238,215,.62);word-break:keep-all;}
+.fp-presets{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
+.fp-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:14px;border:1px solid rgba(255,205,130,.2);background:rgba(255,255,255,.05);text-align:left;cursor:pointer;transition:.16s;color:inherit;}
+.fp-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,205,130,.45);}
+.fp-btn .hz{flex:0 0 auto;width:58px;font-size:15px;font-weight:900;letter-spacing:-.02em;color:#FFD58A;font-variant-numeric:tabular-nums;}
+.fp-btn .fp-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
+.fp-btn .fp-tx b{font-size:12.4px;font-weight:800;color:#FFF4E2;}
+.fp-btn .fp-tx small{font-size:10.8px;color:rgba(255,232,205,.58);}
+.fp-btn.on{background:linear-gradient(135deg,rgba(255,205,120,.26),rgba(255,150,90,.12));border-color:#FFD58A;box-shadow:0 0 22px -6px rgba(255,180,90,.5);}
+.fp-btn.on .hz{color:#FFF;} 
+.fp-viz{position:relative;height:44px;border-radius:14px;overflow:hidden;margin-bottom:10px;background:radial-gradient(circle at 50% 100%,rgba(255,190,90,.18),transparent 70%),rgba(255,255,255,.03);border:1px solid rgba(255,205,130,.14);display:grid;place-items:center;}
+.fp-viz i{position:absolute;bottom:-26px;left:50%;width:56px;height:56px;margin-left:-28px;border-radius:50%;border:1.5px solid rgba(255,200,110,.75);opacity:0;}
+.freq-panel.playing .fp-viz i{animation:fpRing 2.8s linear infinite;}
+.freq-panel.playing .fp-viz i:nth-child(2){animation-delay:.7s;}
+.freq-panel.playing .fp-viz i:nth-child(3){animation-delay:1.4s;}
+.freq-panel.playing .fp-viz i:nth-child(4){animation-delay:2.1s;}
+@keyframes fpRing{0%{transform:scale(.25);opacity:.95;}100%{transform:scale(4.4);opacity:0;}}
+.fp-viz span{position:relative;font-size:11px;font-weight:800;letter-spacing:.06em;color:rgba(255,225,185,.8);}
+.fp-controls{display:flex;align-items:center;gap:10px;}
+.fp-controls input[type=range]{flex:1 1 auto;accent-color:#F59E0B;min-width:0;}
+.fp-stop{flex:0 0 auto;height:36px;padding:0 13px;border-radius:11px;border:1px solid rgba(255,205,130,.32);background:rgba(255,255,255,.07);color:#FFE4B8;font-size:12px;font-weight:800;cursor:pointer;}
+.fp-stop:hover{background:rgba(255,255,255,.14);}
+@media(max-width:560px){
+  .brand-txt small{display:none;}
+  .brand-txt b{font-size:15px;}
+  .brand-mark{width:36px;height:36px;font-size:19px;border-radius:12px;}
+  .head-cta{height:36px;padding:0 12px;font-size:12.2px;}
+  .vh-cta{font-size:13.4px;gap:5px;padding:0 10px;}
+  .results-bar{flex-wrap:wrap;gap:2px 10px;}
+  .base-date{white-space:nowrap;font-size:11px;}
+}
+@media(max-width:430px){ .freq-fab span.freq-txt{display:none;} .freq-fab{padding:0 12px;} .site-foot{padding-bottom:130px;} }
+@media(prefers-reduced-motion:reduce){ *{animation:none !important;scroll-behavior:auto !important;} }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">🏮</span>
+      <span class="brand-txt">
+        <b>안 하고 뭐해? AI 공모전</b>
+        <small>@smile_aicontest · 매일 찾아 검증하는 AI 공모전 보드</small>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="채널 링크">
+      <a class="head-link" href="https://www.instagram.com/smile_aicontest/" target="_blank" rel="noopener"><span aria-hidden="true">📸</span> 인스타그램</a>
+      <a class="head-link" href="https://mke.kr/@smile_aicontest" target="_blank" rel="noopener"><span aria-hidden="true">🔗</span> mke.kr</a>
+      <a class="head-cta" href="./village/">🪔 소원 빌러 가기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i aria-hidden="true"></i> 안 하고 뭐해? AI 공모전 · @smile_aicontest</span>
+        <h1 class="hero-title">오늘 열린 AI 공모전,<br>한눈에 보고 <span class="hl">바로 도전</span>.</h1>
+        <p class="hero-sub">AI 영상·이미지·음악·글쓰기 공모전을 매일 찾아 <b>공식 공고로 확인한 것만</b> 담았어요. 마감 임박순으로 훑어보고, 카드를 누르면 상금·자격·규격·핵심 팁까지 한 번에 볼 수 있어요.</p>
+        <div class="hero-stats" id="heroStats"></div>
+        <div class="social-row">
+          <a class="social" href="https://www.instagram.com/smile_aicontest/" target="_blank" rel="noopener"><span aria-hidden="true">📸</span> 인스타그램 @smile_aicontest</a>
+          <a class="social" href="https://mke.kr/@smile_aicontest" target="_blank" rel="noopener"><span aria-hidden="true">🔗</span> mke.kr/@smile_aicontest</a>
+          <a class="social" href="https://blog.naver.com/smilejini07" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> 네이버 블로그 smilejini07</a>
+        </div>
+      </div>
+
+      <a class="village-hero" href="./village/" aria-label="무슨 공모전 참가했니? 소원 빌러 가자 — 3D 소원 공모전 마을 열기">
+        <div class="vh-top">
+          <span class="vh-badge"><span aria-hidden="true">🌌</span> 3D 소원 공모전 마을</span>
+          <span class="vh-new">NEW ✨</span>
+        </div>
+        <div>
+          <div class="vh-lantern" aria-hidden="true">🏮</div>
+          <p class="vh-title">무슨 공모전 참가했니?<br><em>소원 빌러 가자</em> 🏮</p>
+          <p class="vh-sub">밤하늘 한옥 연못 마을에서 참가 공모전과 소원을 적어 한지 소원등을 하늘로 띄워 보세요. 가야금 소리와 함께 별빛 바다로 떠올라요.</p>
+        </div>
+        <span class="vh-cta"><span aria-hidden="true">🪔</span> 무슨 공모전 참가했니? 소원 빌러 가자 🏮</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="toolbar" role="search">
+    <div class="toolbar-in">
+      <div class="tb-row">
+        <div class="searchbox" id="searchbox">
+          <span class="ico" aria-hidden="true">🔎</span>
+          <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="공모전 이름, 주최, 상금 키워드로 찾기 (예: 영상, 1,000만, 대학생)" aria-label="공모전 검색">
+          <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
+        </div>
+        <div class="sort-seg" role="group" aria-label="정렬">
+          <button type="button" data-sort="deadline" class="on">⏳ 마감 임박순</button>
+          <button type="button" data-sort="prize">💰 상금 높은순</button>
+        </div>
+        <label class="closed-toggle" title="마감이 지난 공고도 함께 보기">
+          <input type="checkbox" id="showClosed">
+          <span class="sw" aria-hidden="true"></span>
+          마감 지난 공고 보기
+        </label>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="대상 필터"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="results-bar">
+      <span id="resultCount">…</span>
+      <span class="base-date" id="baseDate"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="foot-note" style="font-size:11.8px;line-height:1.7;color:#9CA3AF;padding:6px 2px 0;word-break:keep-all;">
+      ※ 공모전 일정·상금·규격은 주최 측 사정으로 바뀔 수 있어요. 접수 전에는 꼭 카드 안의 <b>공식 페이지</b>에서 최신 공고를 확인해 주세요. 마감 시각은 한국시간(Asia/Seoul) 기준으로 자동 계산돼요.
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <b>안 하고 뭐해? AI 공모전 🏮</b>
+        @smile_aicontest가 AI 공모전 소식을 카드뉴스·릴스로 정리해 전하는 공간이에요. 이 보드는 공개된 공식 공고만 모은 무료 정보 페이지이며, 특정 기관과 제휴 관계가 없습니다.
+      </div>
+      <div class="foot-links">
+        <a class="social" href="./village/"><span aria-hidden="true">🏮</span> 소원 공모전 마을</a>
+        <a class="social" href="https://www.instagram.com/smile_aicontest/" target="_blank" rel="noopener"><span aria-hidden="true">📸</span> 인스타그램</a>
+        <a class="social" href="https://mke.kr/@smile_aicontest" target="_blank" rel="noopener"><span aria-hidden="true">🔗</span> mke.kr</a>
+        <a class="social" href="https://blog.naver.com/smilejini07" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> 블로그</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- 상세 모달 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-head">
+      <div class="bar" id="mBar"></div>
+      <button class="modal-close" id="mClose" type="button" aria-label="닫기">✕</button>
+      <h2 id="mTitle"></h2>
+      <p class="m-host" id="mHost"></p>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+    <div class="modal-actions" id="mActions"></div>
+  </div>
+</div>
+
+<!-- 합격 기원 사운드 주파수 미니 플레이어 -->
+<button class="freq-fab" id="freqFab" type="button" aria-expanded="false" aria-controls="freqPanel">
+  <span class="ringwrap" aria-hidden="true"><span>🎧</span><i></i><i></i><i></i></span>
+  <span class="freq-txt" id="freqFabTxt">합격 기원 주파수</span>
+</button>
+<div class="freq-panel" id="freqPanel" hidden>
+  <div class="fp-head"><b>🎧 합격 기원 사운드 주파수</b><span id="fpNow">OFF</span></div>
+  <p class="fp-sub">기분 전환 · 집중 · 합격 기원용 사운드예요. 의학적·과학적 효능이 증명된 소리는 아니고, 밤에 틀어 두고 작업하기 좋은 포근한 앰비언트 음악이에요. (기본 OFF · 누르면 재생)</p>
+  <div class="fp-presets" id="fpPresets"></div>
+  <div class="fp-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="fpVizTxt">기분 전환 · 집중 · 합격 기원용</span></div>
+  <div class="fp-controls">
+    <span aria-hidden="true">🔈</span>
+    <input id="fpVol" type="range" min="0" max="100" value="55" aria-label="볼륨">
+    <button class="fp-stop" id="fpStop" type="button">■ 정지</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   1) AI 공모전 데이터 — 공개된 공식 공고만 (기준일 2026-12-29)
+   ===================================================================== */
+const DATA = [
+  /* ---------- 지금 접수 중 ---------- */
+  {
+    i:'kvic', t:"한국벤처투자 '스타트업에 날개를!' 대국민 AI 영상 공모전", h:'한국벤처투자 (KVIC)', c:'영상·숏폼',
+    d:'2026-12-29T23:59+09:00', r:'별도 발표',
+    p:'총 500만 원 온누리상품권 (2개 부문 10편)', a:500, g:['all'], f:true,
+    tg:'대한민국 국민 누구나 (개인 또는 3인 이하 팀 · 1인·팀당 1편)',
+    fm:'1분 내외 세로형 9:16 · 1080×1920 이상 MP4 · AI 활용 문구 3초 이상 삽입 · 한국벤처투자 CI 삽입',
+    ai:'생성형 AI로 만든 영상 활용 (AI 활용 문구 표기 필수)',
+    ds:'한국벤처투자가 생성형 AI로 만든 1분 세로 영상으로 모태펀드와 벤처투자를 소개하는 대국민 공모전이에요. 5개 세부 주제 중 하나를 골라 오늘 23:59까지 구글폼으로 제출해요.',
+    tp:['주제 5개 중 하나만 골라 1분 안에 메시지를 끝까지 전달하세요.','‘AI 활용 문구 3초 이상’과 ‘한국벤처투자 CI’는 빠지면 감점이에요.','세로 9:16·1080×1920 이상, 파일 규격을 먼저 확인하세요.'],
+    u:'https://www.kvic.or.kr/notice/kvic-notice/other-notice?id=5251'
+  },
+  {
+    i:'dobogo_awards_2027', t:'Dobogó AI Series Awards 2027 (도보고 AI 시리즈 어워즈)', h:'Fanaai, Inc. (Dobogó)', c:'영상·웹드라마',
+    d:'2026-12-31T16:59+09:00', r:'별도 발표',
+    p:'총 US$30,000 (대상 $15,000 · 최우수 $6,000 · 우수 $3,000 · 특별상 3×$2,000)', a:4300, g:['all'], f:true,
+    tg:'만 19세 이상 개인·팀·제작사',
+    fm:'가로 16:9 또는 21:9 · 1920px 이상 · AI 웹드라마 1화(파일럿) + 시놉시스(로그라인·줄거리·회차 계획·사용 AI 도구)',
+    ai:'AI 제작 필수 · 13세 이상 등급 · 실존 인물 얼굴·목소리 무단 사용 불가',
+    ds:'AI로 만든 웹드라마 시리즈를 겨루는 글로벌 어워즈예요. 예선은 1화(파일럿) 영상과 시놉시스를 디렉터 스튜디오에 제출해요. 마감은 12월 30일 23:59(PT) = 한국시간 12월 31일 16:59예요.',
+    tp:['파일럿 1화만으로 예선을 통과하는 구조 — 1화 안에 시리즈의 매력을 다 보여 주세요.','시놉시스에 로그라인·회차 계획·사용 AI 도구를 빠짐없이 적으세요.','타 공모전 수상작·기공개작도 공개 주소를 첨부하면 가능해요.'],
+    u:'https://studio.dobogo.app/legal/awards/?lang=ko'
+  },
+  {
+    i:'bomnal', t:'봄날엔 「Ai런 맛 어때?」 AI 디저트 공모전', h:'봄날엔', c:'이미지·디저트',
+    d:'2026-12-31T23:59+09:00', r:'별도 발표',
+    p:'총상금 400만 원', a:400, g:['all'], f:true,
+    tg:'누구나 참여 가능',
+    fm:'AI 이미지 1~5장 또는 20~40초 숏폼 · 인스타그램 업로드 + 구글폼 접수',
+    ai:'AI 이미지·영상 활용 (기존 메뉴에 없는 새로운 K-디저트 아이디어)',
+    ds:'기존 봄날엔 메뉴에 없는 새로운 K-디저트 아이디어를 AI 이미지나 숏폼으로 만들어 인스타그램에 올리고 구글폼으로 접수하는 공모전이에요.',
+    tp:['기존 메뉴와 겹치지 않는 ‘신메뉴’라는 점을 첫 장면에서 보여 주세요.','브랜드 이름·메뉴가 자연스럽게 보이게 하면 주제 적합도가 올라가요.','인스타 업로드 후 구글폼까지 — 두 단계를 모두 끝내야 접수가 돼요.'],
+    u:'https://docs.google.com/forms/d/1H2bM69SiWAqEcrwGUfYUR5rCUge5iiE2X49j3bAEnto/viewform'
+  },
+  {
+    i:'womenpolicy', t:'2026 여성정책 숏폼 공모전', h:'국민의힘', c:'영상·숏폼',
+    d:'2026-12-31T23:59+09:00', r:'2027.01.13',
+    p:'총 2,300만 원 / 16점 (대상 1점 300만 · 최우수 5점 각 200만 · 우수 10점 각 100만)', a:2300, g:['all'], f:true,
+    tg:'대한민국 국민 누구나 (성별·연령 제한 없음 · 개인 또는 대표자 포함 3인 이하 팀, 최대 2건)',
+    fm:'45초 이내(±1초) · 세로형 9:16 · 1080×1920px 이상 MP4 · 한글 자막 필수',
+    ai:'AI 허용 (사용 도구·구간을 기재)',
+    ds:'여성과 가족의 일상에서 경험한 정책 소개 또는 생활밀착형 정책 아이디어를 45초 세로형 숏폼으로 담는 공모전이에요. 본인 유튜브에 ‘일부 공개’로 올린 뒤 공식 홈페이지에서 이메일 인증과 URL 제출로 접수해요.',
+    tp:['발표(마감)~결과 발표까지 ‘일부 공개’ 상태를 유지해야 해요.','접수 후 받은 숫자 8자리 접수번호를 꼭 저장해 두세요.','정책을 한 가지로 좁히고, 내 일상의 경험으로 시작하면 몰입도가 높아요.'],
+    u:'https://www.2026여성정책숏폼공모전.com/'
+  },
+  {
+    i:'whitesands', t:'제2회 화이트샌즈 우양산 패턴 디자인 공모전', h:'화이트샌즈', c:'디자인·패턴',
+    d:'2026-12-31T23:59+09:00', r:'2027.01.07',
+    p:'총상금 150만 원 (대상 100만 원 · 최우수상 50만 원) + 수상작 전량 실제 상품화', a:150, g:['all'], f:true,
+    tg:'개인 및 팀 단위 응모 가능 · 디자인에 관심 있는 누구나',
+    fm:'A3 풀 패턴 JPEG · 우양산·파우치 도안 적용 JPEG · 작품 설명서 PDF (구글폼 접수)',
+    ai:'생성형 AI는 창작 과정의 보조 수단으로 활용 가능 (활용 범위 기재)',
+    ds:'화이트샌즈가 여는 우양산 패턴 디자인 공모전이에요. 주제는 ① 감각적인 패션 트렌드·색채와 브랜드 무드 ② 우양산의 고정관념을 깨는 2030 패션 아이템 중 택 1이에요.',
+    tp:['패턴이 우양산·파우치 도안에 실제로 어떻게 펼쳐지는지 함께 보여 주세요.','AI를 쓴 범위는 작품 설명서에 솔직하게 적으세요.','수상작은 실제 상품이 되므로 인쇄했을 때 반복 이음새를 확인하세요.'],
+    u:'https://forms.gle/TjZFWc8BxhxP962M8'
+  },
+  {
+    i:'kstory', t:'Kstory.ai AI 동화책 만들기 공모전 「연말연시의 따뜻한 이야기」', h:'틸론소프트 (Kstory.ai)', c:'동화책·AI',
+    d:'2026-12-31T23:59+09:00', r:'2027.01.11',
+    p:'베스트스토리상 10편 · 각 HP 노트북 1대 + 수상작 실물 책 제작', a:0, g:['all'], f:true,
+    tg:'누구나 (Kstory.ai 가입 · 1인 1작품)',
+    fm:'Kstory.ai에서 공모전 기간 내 새로 제작한 AI 동화책 · 종이책 제작 「예」·그림 비율 「1:1」 선택 필수',
+    ai:'AI 필수 — Kstory.ai에서 12/17~12/31 사이 새로 만든 동화책만',
+    ds:'Kstory.ai로 ‘연말연시의 따뜻한 이야기’를 주제로 AI 동화책을 만드는 공모전이에요. 가족·친구·소중한 사람과의 추억, 감사와 응원을 담아 책 보기 화면의 ‘공모전 응모하기’로 제출해요.',
+    tp:['참가자에게 공모전 토리 70개가 무료 지급돼요.','제출 후에는 수정·추가 편집이 불가하니 마지막까지 확인하고 응모하세요.','SMS 수신 동의가 필수 조건이에요.'],
+    u:'https://kstory.ai/event/challenge'
+  },
+  {
+    i:'naivy_best_2026_12', t:'12월 nAIver 베스트 AI 영상', h:'nAIvy (나이비)', c:'영상·AI',
+    d:'2026-12-31T23:59+09:00', r:'2027.01.08',
+    p:'총 100만 원 (1등 50만 · 2등 30만 · 3등 20만) + 참가상 10명 아메리카노 쿠폰', a:100, g:['all'], f:true,
+    tg:'제한 없음 (본인 제작 AI 영상 · 여러 편 제출 가능)',
+    fm:'AI 영상 자유 (뮤직비디오·숏폼·애니메이션·광고·단편영화 등) · 공개로 올린 영상 링크를 naivy.io에 프로젝트로 등록',
+    ai:'AI 영상이면 무엇이든 · 이전에 만든 영상도 이 기간에 올리면 참여 가능',
+    ds:'12월 한 달 동안 나온 AI 영상 중 베스트를 뽑는 nAIvy의 월간 공모전이에요. 유튜브·인스타 릴스·틱톡·스레드·X에 공개로 올린 내 AI 영상 링크를 nAIvy에 등록하면 돼요.',
+    tp:['이미 만들어 둔 AI 영상도 이 기간에 공개로 올리면 참여돼요.','실존 인물의 얼굴·목소리를 모사한 작품은 제외돼요.','동일 영상 중복 등록만 피하면 여러 편 출품도 가능해요.'],
+    u:'https://www.naivy.io/contests/best-2026-12'
+  },
+  {
+    i:'woholmate', t:'워홀메이트 홍보영상 공모전', h:'워홀메이트', c:'영상·숏폼',
+    d:'2026-12-31T23:59+09:00', r:'별도 발표',
+    p:'총상금 50만 원 (1등 30만 · 2등 15만 · 3등 5만)', a:50, g:['all'], f:true,
+    tg:'누구나 (개인·팀, 만 14세 미만은 법정대리인 신청)',
+    fm:'40초 내외 세로 9:16(1080×1920) 인스타그램 릴스 · 필수 해시태그 5개 + 접수 폼에 릴스 링크·접수번호 제출',
+    ai:'AI 허용 — 직접 촬영하거나 AI로 제작한 작품 모두 가능',
+    ds:'워홀메이트의 실제 확인 기능을 소개하는 40초 내외 홍보 릴스를 만드는 공모전이에요. 직접 촬영하거나 AI로 만든 작품 모두 가능하고, 개인 인스타그램에 공개 게시 후 접수해요.',
+    tp:['심사가 끝날 때까지 인스타 게시물을 공개로 유지하세요.','실제 확인 기능이 어떻게 도움이 되는지 한 장면으로 보여 주세요.','이용 허락을 받은 자료만 사용해야 해요.'],
+    u:'https://woholmate.com/contest'
+  },
+  {
+    i:'sejong_ai_agent', t:'일상을 바꿀 생성형 AI·AI 에이전트 활용 공모전', h:'세종사이버대 AI응용SW공학과', c:'개발·서비스',
+    d:'2026-12-31T23:59+09:00', r:'2027.01.20',
+    p:'총 170만 원 (대상 60만 · 우수 2×30만 · 장려 5×10만 · 참가상 10×1만)', a:170, g:['all'], f:true,
+    tg:'일반인·재학생, 개인 또는 3인 팀',
+    fm:'시연 영상(5분 이내 MP4) · 소개자료(5~10p) · 구현물 ZIP 이메일 제출',
+    ai:'LLM·AI 에이전트(ChatGPT·Gemini·Claude·n8n·Dify 등)로 실제 작동하는 서비스·시제품 필수',
+    ds:'LLM이나 AI 에이전트로 실제로 작동하는 서비스·시제품을 만들어 겨루는 공모전이에요. 기획만이 아니라 작동하는 시연 영상과 구현물을 함께 내야 해요.',
+    tp:['아이디어보다 ‘실제로 돌아가는 것’을 보여 주세요.','5분 시연 영상에 문제 → 해결 → 사용 장면을 순서대로 담으세요.','구현물 ZIP과 소개자료를 한 번에 정리해 제출하세요.'],
+    u:'https://home.sjcu.ac.kr/computer/news/notice.do?articleNo=139448&mode=view'
+  },
+  {
+    i:'kookmin_ai', t:'2026 창조산업인재양성 AI 콘텐츠 공모전', h:'국민대학교 앵커사업단', c:'영상·콘텐츠',
+    d:'2026-12-30T23:59+09:00', r:'별도 발표',
+    p:'총 460만 원 (대상 200만 원)', a:460, g:['univ'], f:true,
+    tg:'국민대학교 재학생 (개인·3인 팀)',
+    fm:'1분 이상 16:9 1080p MP4',
+    ai:'생성형 AI 필수',
+    ds:'국민대 앵커사업단이 여는 AI 콘텐츠 공모전이에요. 국민대 재학생만 참여할 수 있고, 1분 이상 16:9 1080p MP4 작품을 제출해요.',
+    tp:['1분 이상·16:9·1080p 조건을 먼저 맞추세요.','AI를 어디에 어떻게 썼는지 과정을 정리해 두면 좋아요.'],
+    u:'https://www.kookmin.ac.kr/user/kmuNews/notice/9/12680/view.do?currentPageNo=1'
+  },
+  {
+    i:'zenprep', t:'ZENprep Global AI & Marketing Challenge 2027', h:'Zentryx (ZENprep)', c:'기획·마케팅',
+    d:'2027-01-02T23:59+09:00', r:'별도 발표',
+    p:'총 200만 원 (1등 100만 · 2등 50만 · 3등 30만 · 인기상 20만)', a:200, g:['k12','univ'], f:true,
+    tg:'고교·대학생(만 14세 이상) 전 세계',
+    fm:'AI 숏폼 영상 마케팅 전략 제안서 · 제안서 제출 1/9',
+    ai:'AI 숏폼 영상 활용 마케팅 전략 제안',
+    ds:'AI 숏폼 영상을 활용한 마케팅 전략을 제안하는 글로벌 학생 챌린지예요. 마감은 2027년 1월 2일, 제안서 제출은 1월 9일이에요.',
+    tp:['제안서에 ‘왜 이 숏폼이 통하는지’ 데이터 근거를 한 장 붙이세요.','영상 예시와 전략을 한 세트로 묶어 보여 주세요.'],
+    u:'https://www.zenprep.io/challenge'
+  },
+  {
+    i:'cheonan_ai', t:'2026 천안시 AI 기본사회를 위한 아이디어 경진대회', h:'한국기술교육대 앵커사업단', c:'아이디어·기획',
+    d:'2027-01-02T23:59+09:00', r:'별도 발표',
+    p:'총 300만 원 상당 (대상 150만 원)', a:300, g:['univ'], f:true,
+    tg:'전국 대학(원)생 2~4인 팀',
+    fm:'AI 활용 아이디어 제안서',
+    ai:'AI 활용 아이디어 제안',
+    ds:'천안시의 AI 기본사회를 주제로 전국 대학(원)생 팀이 AI 활용 아이디어를 제안하는 경진대회예요.',
+    tp:['천안시의 실제 생활 문제 하나를 골라 구체적으로 쓰세요.','2~4인 팀과 제안서 형식을 먼저 확인하세요.'],
+    u:'https://www.all-con.co.kr/view/contest/546018'
+  },
+  {
+    i:'tcs_ai_photo', t:'한중일 사진 공모전 「일상 속 한중일」 — AI 생성 이미지 부문', h:'한중일3국협력사무국 (TCS)', c:'이미지·사진',
+    d:'2027-01-04T23:59+09:00', r:'별도 발표',
+    p:'AI 특별상 3명 각 USD 80 · 추첨상 20명 각 USD 15 기프트카드', a:77, g:['all'], f:true,
+    tg:'한국·중국·일본 국적 만 14세 이상 개인 (팀·법인 불가)',
+    fm:'긴 변 2,000px 이상 · [AI-Generated] 표기 + 프롬프트·제작 과정(제작 기록) 제출 · 3국 각 1장 이상 3장 이상 또는 3국 요소 통합 이미지 1장',
+    ai:'AI로 생성·편집한 이미지는 이 부문에만 출품 가능 · 프롬프트·제작 과정 기재',
+    ds:'한중일3국협력사무국의 사진 공모전에 AI 생성 이미지 부문이 있어요. AI로 만든 이미지는 이 부문으로만 낼 수 있고, 게시물에 [AI-Generated]를 표기하고 프롬프트와 제작 과정을 적어요.',
+    tp:['게시물 본문에 [AI-Generated] 표기를 빼먹지 마세요.','프롬프트와 제작 과정을 신청서에 함께 적어야 해요.','정치·영토 등 분쟁 소재는 피하고 ‘일상’을 담으세요.'],
+    u:'https://tcs-asia.org/ko/board/upcoming_view.php?idx=165&language=1'
+  },
+  {
+    i:'newtake', t:'뉴테이크 AI 영상 공모전 — NEW TAKE ON AI', h:'뉴테이크 (AI-Kive)', c:'영상·숏폼',
+    d:'2027-01-05T23:59+09:00', r:'2027.01.22',
+    p:'총 5,000만 원 상당 (현금 2,200만 원)', a:2200, g:['all'], f:true,
+    tg:'만 14세 이상 누구나',
+    fm:'AI 숏폼 광고 / 브랜드 필름 / 숏드라마 · AI-Kive에 업로드 · 워터마크·계정명 없이 깔끔하게',
+    ai:'AI 영상 제작',
+    ds:'당신의 이야기를 담은 AI 영상이나 뉴테이크를 알리는 AI 광고를 AI-Kive에 업로드하는 대형 공모전이에요.',
+    tp:['워터마크·계정명이 남지 않게 깔끔하게 출품하세요.','부문별 형식과 길이를 공식 페이지에서 확인하세요.'],
+    u:'https://aikive.com/event/801d4e8cf26949ddba0ed968517f1e05'
+  },
+  {
+    i:'kculture_youth', t:'제12회 한국문화 AI영상대전', h:'한국미디어영상진흥원 (KIMC)', c:'영상·청소년',
+    d:'2027-01-06T18:00+09:00', r:'2027.01.25',
+    p:'총 21편 내외 시상 · 서울시교육감상 / 부산국제광고제 집행위원장상 · 부상 · 수상자 전원 MBN 방송국 견학', a:0, g:['k12'], f:true,
+    tg:'대한민국 소재 초·중·고등학생 및 청소년(학교밖 포함) · 개인 또는 2인 이하 팀 · 총 300명 내외 (초등 4~6·중등·고등 각 100명)',
+    fm:'신청 ~2027.01.06(수) 18:00 → 무료 AI 영상 제작 교육 1/9~10 → 영상 제출 ~2027.01.20(수) 18:00 · AI 활용 30~180초 MP4 (실사 결합 가능)',
+    ai:'AI 활용 영상 (AI 활용성·윤리·투명성까지 심사)',
+    ds:'한국미디어영상진흥원이 초·중·고등학생 300명 내외를 모집하는 무료 AI 영상 공모전이에요. 한국문화를 소재로 30~180초 AI 영상을 만들고, 신청자에게는 무료 제작 교육(1/9~10)도 제공해요.',
+    tp:['인원 초과 시 조기 마감될 수 있어요 — 신청은 1/6 18:00 전에!','역사·전통·지역·미래문화 중 ‘한 장면’부터 시작하세요.','화려한 AI 효과보다 정확한 이해·나만의 관점·투명성을 봐요.','신청 후 영상 제출 마감은 1/20 18:00로 따로예요.'],
+    u:'http://www.kimeco.kr/busi/b09.htm'
+  },
+  {
+    i:'ai_history', t:'대학생 AI 활용 역량 증진을 위한 역사 광고 콘텐츠 공모대회', h:'인하대학교 이오고대사연구소', c:'영상·역사',
+    d:'2027-01-10T23:59+09:00', r:'2027.03 시상식',
+    p:'총 400만 원 (금상 200만 · 은상 100만 · 동상 2×50만)', a:400, g:['univ'], f:true,
+    tg:'대학생·대학원생, 개인 또는 3인 이내 팀',
+    fm:'최대 10분 이내 · MP4 · 16:9 · 29.97fps 권장 · 본인 유튜브 게시 + 이메일 제출(25libemich@inha.ac.kr)',
+    ai:'AI 활용 영상 (전체를 AI로 채우지 않아도 됨 · 사료·문헌 이미지 함께 활용 가능)',
+    ds:'인하대 이오고대사연구소가 여는 역사 광고 콘텐츠 공모대회예요. 역사 쟁점 질문 5개 중 하나를 골라 AI를 활용한 10분 이내 영상을 본인 유튜브에 올리고 이메일로 제출해요.',
+    tp:['심사는 사료 인용 25 · AI 활용 25 · 논리 25 · 편집 25 + 유튜브 조회수 가산이에요.','사료를 직접 인용하면 배점 25점을 잡을 수 있어요.','영상과 게시 링크를 함께 이메일로 제출하세요.'],
+    u:'https://tinyurl.com/27vls3gh'
+  },
+  {
+    i:'meloi', t:'제1회 멜로이 대학생 AI 채팅 콘텐츠 공모전', h:'네오사피엔스 (멜로이)', c:'AI 채팅·스토리',
+    d:'2027-01-10T23:59+09:00', r:'2027.01.22',
+    p:'총 210만 원 상당 (최우수 50만 · 우수 5×20만 · 참여상 20×3만 기프티콘)', a:210, g:['univ'], f:true,
+    tg:'접수 시점 국내 거주 대학생(휴학·졸업예정·대학원생 포함, 전공 무관)',
+    fm:'멜로이 AI 채팅 콘텐츠 — 세계관·캐릭터 카드·인트로·이미지 5장 이상, 유형 3선 중 택 1, 5,000자 이상 (+상태창 시 가산점 3점)',
+    ai:'AI 채팅 콘텐츠 제작 (타인 IP 2차 창작 불가)',
+    ds:'AI 캐릭터 채팅 서비스 멜로이가 여는 대학생 공모전이에요. 멜로이에서 세계관·캐릭터·인트로·이미지 5장 이상으로 나만의 AI 채팅 콘텐츠를 만들고 공개 요청한 뒤 접수 폼을 내면 돼요.',
+    tp:['상태창을 넣으면 가산점 +3점이 있어요.','세계관+캐릭터 카드+로어북 합산 5,000자 이상을 꼭 채우세요.','처음 접수할 때만 재학증명서를 제출하면 돼요.'],
+    u:'https://melloy.io/'
+  },
+  {
+    i:'lupworks', t:'루프웍스 청년 콘텐츠 공모전 《인간인 줄 알았는데, AI였습니다.》', h:'루프웍스', c:'스토리·캐릭터',
+    d:'2027-01-10T23:59+09:00', r:'별도 발표',
+    p:'대상 25만 · 우수 2×10만 · 특별상 5명 스타벅스 1만 원권 + 수상 캐릭터 웹툰·숏폼 드라마 제작 지원', a:25, g:['region'], f:true,
+    tg:'만 19~29세 서울·경기 거주 청년',
+    fm:'AI 캐릭터의 설정·능력·상황 대처·최종 선택 서술 (텍스트·이미지·웹툰 자유)',
+    ai:'AI 캐릭터 콘텐츠',
+    ds:'서울·경기 거주 청년을 대상으로 AI 캐릭터의 설정과 이야기를 뽑는 콘텐츠 공모전이에요. 수상 캐릭터는 웹툰·숏폼 드라마 제작이 지원돼요.',
+    tp:['상황 대처와 최종 선택까지 서술하면 캐릭터가 살아나요.','형식은 텍스트·이미지·웹툰 중 편한 것으로 내도 돼요.'],
+    u:'https://www.ssgsag.kr/posters/30189'
+  },
+  {
+    i:'adobaro', t:'2027 Beyond Your Imagination AI 숏폼 콘테스트', h:'adobaRo AIGC Studio', c:'영상·숏폼',
+    d:'2027-01-10T23:59+09:00', r:'별도 발표',
+    p:'총 500만 원 상당 (대상 200만 원)', a:500, g:['all'], f:true,
+    tg:'국내 성인 누구나 (경험 무관)',
+    fm:'720p 이상 · 최대 500MB AI 숏폼 (PC 제작·제출)',
+    ai:'adobaRo AIGC Studio로 제작',
+    ds:'2027년의 일상·연결·도시·나만의 상상을 adobaRo AIGC Studio로 표현하는 콘테스트예요. 수상 시 글로벌 채널 유통과 해외 플랫폼 진출 기회도 주어져요.',
+    tp:['PC에서 제작·제출해야 해요.','720p 이상·500MB 이내 조건을 먼저 확인하세요.'],
+    u:'https://aigc.adobaro.com/events'
+  },
+  {
+    i:'genrank', t:'[GenRank.com] 개발·영상 공모전 2027', h:'GenRank.com', c:'영상·개발',
+    d:'2027-01-11T23:59+09:00', r:'2027.01.19',
+    p:'총상금 1,000만 원 (트랙별 1위 300만 원 · 인기상 중복 가능)', a:1000, g:['all'], f:true,
+    tg:'만 14세 이상 국내 거주자 누구나 (개인 또는 2~4인 팀)',
+    fm:'영상(형식·길이 자유, GenRank.com 등장) 또는 API 활용 개발 · 두 트랙 동시 참가 가능',
+    ai:'AI 영상 · API 개발',
+    ds:'AI 서비스 6곳의 브랜드 추천 순위를 집계하는 GenRank.com 관련 재미있는 영상이나 API 서비스를 만드는 공모전이에요.',
+    tp:['영상 트랙과 개발 트랙을 동시에 참가할 수 있어요.','GenRank.com이 영상에 자연스럽게 등장해야 해요.'],
+    u:'https://www.genrank.com/ko-kr/contest'
+  },
+  {
+    i:'wanggeon', t:'[왕건카레] 전국 AI 숏폼 공모전', h:'왕건카레', c:'영상·숏폼',
+    d:'2027-01-11T23:59+09:00', r:'2027.01.22',
+    p:'총상금 200만 원 (대상 100만 원 · 총 10팀)', a:200, g:['all'], f:true,
+    tg:'누구나 참여 가능 (개인 또는 3인 이하 팀)',
+    fm:'가로/세로 자유 (길이 제한 없음) · 왕건카레 로고 필수 삽입 · SNS 전체공개 업로드 후 구글폼 접수',
+    ai:'AI 활용 숏폼',
+    ds:'왕건카레 브랜드 자산을 활용해 AI 홍보 숏폼을 만들어 인스타·유튜브·틱톡 등 SNS에 전체공개 업로드 후 구글폼으로 접수하는 공모전이에요.',
+    tp:['왕건카레 로고를 빠뜨리지 마세요.','#왕건카레AI공모전 #왕건카레 해시태그와 @wanggeon_curry 태그를 확인하세요.'],
+    u:'https://linkareer.com/activity/371109'
+  },
+  {
+    i:'vivid', t:'VIVID RE:PLAY 2.5 AI 영상 창작 공모전', h:'(주)아캐인 · VIVID', c:'영상·숏폼',
+    d:'2027-01-11T11:00+09:00', r:'2027.01.21',
+    p:'총 800만 원 · 20편 (Re-Genre 1등 250만 · 밈 미션 3종 등)', a:800, g:['all'], f:true,
+    tg:'AI에 관심 있는 만 15세 이상 누구나 (개인·팀 · 출품 편수 제한 없음)',
+    fm:'세로 9:16 · 720p 이상 · 밈 15초 이상 / Re-Genre 60초 이상 · VIVID 내 생성+데스크톱 편집 필수',
+    ai:'AI 영상 필수 — VIVID 숏폼 드라마 IP 3종 활용 · 외부 AI는 보조만 · 원본 배우 얼굴·목소리 사용 불가',
+    ds:'VIVID의 숏폼 드라마 IP 3종을 활용해 AI 영상을 만드는 공모전이에요. 밈 미션 3종과 Re-Genre 미션 중 골라 VIVID Contest로 제출하고, 미션 3개 이상이 승인되면 2,000크레딧을 줘요.',
+    tp:['미션 3개 이상 승인 시 2,000크레딧 — 밈 미션 15초부터 가볍게 도전해 보세요.','VIVID에서 생성하고 데스크톱 에디터로 편집해야 해요.','마감은 1월 11일 11:00이에요 (인기상 좋아요 마감은 1/17 23:59).'],
+    u:'https://vivid.ing/support/notice/86?category=CONTEST'
+  },
+  {
+    i:'bisff', t:'제44회 부산국제단편영화제 — 인공지능(AI) 경쟁 부문', h:'사단법인 부산국제단편영화제', c:'영상·영화',
+    d:'2027-01-11T23:59+09:00', r:'별도 발표',
+    p:'인공지능상 300만 원 · Artefact MK2상 300만 원 (총 600만 원 + 트로피) · 출품료 €15', a:600, g:['all'], f:false,
+    tg:'누구나 (2026년 1월 이후 완성 · 30분 미만(29:59까지) · 코리아 프리미어 원칙)',
+    fm:'심사용 영상(5GB 이내) + 감독사진 1장 · 스틸컷 3장 · 포스터 1장 · 구글폼 출품 신청서',
+    ai:'AI 기술이 전체 또는 부분적으로 활용된 단편 (AI를 소재로만 다룬 작품은 불가)',
+    ds:'부산국제단편영화제가 AI 기술을 전체 또는 부분적으로 활용한 단편을 뽑는 AI 경쟁 부문이에요. 출품료는 €15이고 2027년 1월 11일 마감이에요.',
+    tp:['AI를 ‘소재’로만 다룬 작품은 낼 수 없어요 — 제작에 실제로 활용해야 해요.','한국 최초 상영(코리아 프리미어) 원칙을 확인하세요.','감독사진·스틸컷·포스터까지 함께 준비하세요.'],
+    u:'https://bisff.org/page/?pid=recruitment01'
+  },
+  {
+    i:'jeju_ai_cinema', t:'제1회 제주AI국제시네마어워즈 2027', h:'2027 제주AI국제시네마어워즈 조직위원회', c:'영상·영화',
+    d:'2027-01-15T23:59+09:00', r:'2027.01.18 (시상식 01.19)',
+    p:'9개 부문 트로피·상장 (현금 상금 없음 · 대상작 극장 상영) · 출품료 무료', a:0, g:['all'], f:true,
+    tg:'국적·연령·경력 제한 없음 (개인·팀 최대 2편 · 출품료 무료 · 기공개작 가능)',
+    fm:'형식·길이·화면비 완전 자유(세로 9:16 가능) · 스크리너 링크 1개 + 사용 AI 도구·적용 장면 기재',
+    ai:'생성형 AI 필수 (전면 AI 또는 실사×AI 하이브리드) · 2026-01-01 이후 완성작',
+    ds:'생성형 AI를 활용한 2026년 이후 완성 영화를 무료로 받는 영화제예요. 형식·길이·화면비 제한이 없고 이미 공개한 작품도 출품할 수 있어요.',
+    tp:['이미 공개한 작품·다른 영화제 상영작도 낼 수 있어요.','스크리너 링크와 사용 AI 도구·적용 장면을 신청서에 적으세요.','시상식은 1월 19일 제주시 롯데시네마 연동 5관에서 열려요.'],
+    u:'https://ingvrew-cyber.github.io/jeju-ai-cinema-awards/'
+  },
+  {
+    i:'jangbogo', t:'장보고 섬바다영화제 단편 AI 영화·영상 공모', h:'국립목포대학교', c:'영상·영화',
+    d:'2027-01-15T18:00+09:00', r:'2027.01.29',
+    p:'대상 1편 · 우수상 2편 (2월 말 무료 상영회 · 현금 상금 미명시)', a:0, g:['all'], f:true,
+    tg:'제한 없음 (개인·팀 · 부문별 1작품 · 기존 작품·중복 응모 가능)',
+    fm:'3~10분 단편(주요 장면 생성형 AI 필수) + 사용 AI 도구 목록·제작 노트 · AI 음악·시나리오 별도 부문',
+    ai:'주요 장면 생성형 AI 제작 필수 (섬·바다·해양문화·역사·장보고·청해진 주제)',
+    ds:'국립목포대학교가 여는 섬·바다·해양문화·역사·장보고·청해진 주제의 단편 AI 영화·영상 공모전이에요. 자격 제한이 없고 기존 작품 제출과 부문별 중복 응모도 가능해요.',
+    tp:['이미 가진 작품도 주제에 맞으면 낼 수 있어요.','사용 AI 도구 목록과 제작 노트를 함께 제출하세요.','AI 음악·시나리오는 별도 부문으로도 낼 수 있어요.'],
+    u:'https://crowlly.xyz/competitions/jangbogo-island-sea-film-festival-2027'
+  },
+  {
+    i:'busan_anchor', t:'2026 부산형 앵커 대학생 AI 홍보 콘텐츠 공모전', h:'부산앵커센터', c:'영상·홍보',
+    d:'2027-01-15T17:00+09:00', r:'2027.02.04',
+    p:'총 840만 원 상당 (부문별 대상 200만 원 · 최우수 100만 · 우수 50만 · 인기스타 20만 · 참가상 10팀 각 10만)', a:840, g:['univ','region'], f:true,
+    tg:'부산 지역 대학 소속 대학생(재·휴학생, 외국인 유학생 등) · 개인 또는 5인 이하 팀(전원 동일 대학)',
+    fm:'2분 이내 · 1920×1080 이상 · 가로 16:9 · MP4 · 생성형 AI 활용 필수 · 슬로건 “청년의 미래, 기회의 바다 부산에 닻을 내리다” 필수 삽입',
+    ai:'생성형 AI 활용 필수 (사용 도구·활용 범위 기재) · 부문 ① 일반 홍보영상(브랜드 필름) ② 테마송 영상(MV)',
+    ds:'부산앵커센터가 부산 지역 대학생을 대상으로 여는 AI 홍보 콘텐츠 공모전이에요. 2분 이내 가로 16:9 영상으로 총 840만 원 상당을 시상해요.',
+    tp:['슬로건을 자막·내레이션·가사 중 하나로 꼭 넣으세요.','SNS에 필수 해시태그 4종을 달아 공개 업로드한 뒤 이메일(brise_news@bistep.re.kr)로 접수해요.','심사 정성 50 + 정량(조회수·좋아요·댓글·현장 투표) 50 — 본선에 오르면 반응이 중요해요.'],
+    u:'https://bs-anchor.re.kr/bbs/104010/1701'
+  },
+  {
+    i:'daesung_ai_ad', t:'제1회 대성 AI 영상 광고 공모전', h:'대성쎌틱 · 대성히트 (AIMK)', c:'영상·광고',
+    d:'2027-01-17T23:59+09:00', r:'2027.02.05',
+    p:'총상금 2,000만 원 (종합대상 1,000만 원)', a:2000, g:['all'], f:true,
+    tg:'만 14세 이상 누구나',
+    fm:'AI 생성 80% 이상 필수 · AI 영상 광고 · 부문 ① 대성쎌틱 S-Line 블랙콘덴싱 ② 대성히트 공기열 히트펌프',
+    ai:'작품의 80% 이상을 AI로 생성해야 해요.',
+    ds:'AI로 만든 영상 광고 작품을 겨루는 제1회 대성 AI 영상 광고 공모전이에요. 작품의 80% 이상을 AI로 생성해야 하고, 총상금은 2,000만 원, 종합대상은 1,000만 원이에요.',
+    tp:['AI 생성 비중 80% 이상 — 제작 과정 캡처를 남겨 두세요.','브랜드 제품의 실제 이미지·로고를 정확하게 사용하세요.','부문 ①·② 중 하나를 골라 제품의 장점을 한 가지로 좁히세요.'],
+    u:'https://aimk.ai/contest/4'
+  },
+  {
+    i:'gamsungsound', t:'감성사운드 AI 작곡 콘테스트 (1등 200만 원+음원 발매)', h:'감성사운드 ((주)쏘스코리아)', c:'음악·AI 작곡',
+    d:'2027-01-24T18:00+09:00', r:'2027.01.27',
+    p:'총 300만 원 · 7명 (1등 200만 원 + 정식 음원 발매 · 2등 50만 · 3등 30만 · 4등 4명 각 5만 원) · 참가비 없음', a:300, g:['all'], f:true,
+    tg:'한국·일본·중국 참가자 누구나 (연령 제한 없음 · 1인 1곡 · 만 14세 미만 법정대리인 동의)',
+    fm:'Suno 등 AI로 만든 가사 있는 노래 1곡 · 4분 내외 데모 MP3 · 파일명 GScontest_title_name_bpm_key',
+    ai:'AI 작곡 필수 — 상업적 이용 권한이 있는 유료 플랜 곡만 · 가사 있는 노래만(연주곡 불가) · 미발매·타 공모전 수상·KOMCA 등록 곡 불가',
+    ds:'감성사운드가 AI로 만든 노래로 프로 팀과 함께 발매할 단 1곡을 찾는 콘테스트예요. 1등은 200만 원과 정식 음원 발매가 주어져요.',
+    tp:['유료 플랜 결제 내역을 증빙할 수 있어야 해요.','이미 발매·수상·KOMCA 등록된 곡은 낼 수 없어요 — 새 곡으로 도전하세요.','파일명은 영문·숫자로 GScontest_제목_이름_BPM_키 형식이에요.'],
+    u:'https://gamsungsound.com/aicontest'
+  },
+  {
+    i:'kr_ai_literature', t:'제1회 대한민국 AI창작문학상', h:'문예살롱 · 루멘하우스', c:'문학·스토리',
+    d:'2027-01-28T23:59+09:00', r:'2027.02.26',
+    p:'총 1,000만 원 (영화 부문 대상 400만 · 문학 부문 대상 200만) · 응모료 부문별 2만 원', a:1000, g:['all'], f:false,
+    tg:'제한 없음 (문학 1건 또는 영화 스토리 기획안 1건)',
+    fm:'문학: AI 협업 단편소설(원고지 50~100매) 또는 수필 2편 + 프롬프트 노트 / 영화: 스토리 기획안 A4 3~5매(로그라인·기획의도·캐릭터·결말 시놉시스)',
+    ai:'AI 활용·협업 창작 필수 — 사용 AI 툴·프롬프트 노트·창작 과정 기재',
+    ds:'문예살롱·루멘하우스가 여는 AI 협업 창작 문학상이에요. AI와 함께 쓴 단편소설·수필(문학 부문)이나 영화·드라마·OTT로 만들 원천 스토리 기획안(영화 부문)을 이메일로 보내요.',
+    tp:['영화 부문은 A4 3~5매 기획안 한 장이면 도전할 수 있어요.','프롬프트 노트와 사용 AI 툴을 빠뜨리지 마세요.','심사는 문학적 완성도 50 + AI 활용 독창성·협업 30 + 대중성·확장성 20이에요.'],
+    u:'https://pageroom.kr/866-2/'
+  },
+  {
+    i:'cosnori', t:'코스노리, 상상 그 이상 — 2027 코스노리 AI 영상 공모전', h:'코스노리 (COSNORI)', c:'영상·숏폼',
+    d:'2027-01-29T23:59+09:00', r:'2027.02.17',
+    p:'총상금 1,300만 원 (대상 500만 · 최우수 2팀 각 200만 · 우수 3팀 각 100만 · 취향저격상 5팀 각 20만) · 참여자 전원 본품 증정', a:1300, g:['all'], f:true,
+    tg:'AI 콘텐츠 제작에 관심 있는 누구나 (1팀 최대 3작품)',
+    fm:'MP4 1분 이내 · FHD 이상 · 1GB 이내 · 9:16 또는 16:9 · “생성형 AI를 활용하여 제작되었습니다” 문구 필수',
+    ai:'생성형 AI 필수 · 메인 제품 1개 이상 + 공통 주제 ‘BEST & NEXT’ · 작품 설명·활용 AI 도구 기재',
+    ds:'뷰티 브랜드 코스노리가 여는 AI 영상 공모전이에요. 메인 제품 1개 이상과 공통 주제 ‘BEST & NEXT’를 담아 1분 이내 영상으로 만들면 돼요.',
+    tp:['참가 신청 1/4~1/29, 작품 제출 1/11~1/29, 내 SNS 업로드 1/27~29로 일정이 나뉘어 있어요.','“생성형 AI를 활용하여 제작되었습니다” 문구를 영상 안에 꼭 넣으세요.','최종 심사는 내부 70% + SNS 댓글 관객 평가 30%예요.'],
+    u:'https://cosnori-ai-contest-2027.graceclub-9008.chatgpt.site/'
+  },
+  {
+    i:'story_league', t:'2026–27 스토리리그(STORY LEAGUE) AI 영상 예고편 공모전', h:'스토리리그', c:'영상·예고편',
+    d:'2027-01-30T23:59+09:00', r:'2027.03 중',
+    p:'총상금 400만 원 (대상 200·최우수 100·발견 50·장면 50) + 출품자 전원 곰이지패스 30일·50크레딧', a:400, g:['all'], f:true,
+    tg:'만 14세 이상 누구나 (국적·거주지·전공·경력 무관 · 개인/팀)',
+    fm:'2분 이내 MP4(H.264) · 최대 1GB · FHD 1920×1080·16:9 권장',
+    ai:'생성형 AI 일부 또는 전체 활용 필수 · 실사 혼합 허용',
+    ds:'완성된 본편 없이 ‘2분 이내 AI 오리지널 스토리 예고편’ 1편만 내면 되는 공모전이에요. 출품자 전원에게 곰이지패스 30일 이용권과 50크레딧을 줘요.',
+    tp:['본편이 없어도 예고편 1편만으로 참여할 수 있어요.','접수 시점까지 공개하지 않은 오리지널이어야 해요.','타 공모전 중복 출품도 가능해요.'],
+    u:'https://storyleague.co.kr/'
+  },
+  {
+    i:'nami_winter_ai', t:'남이섬 AI 영상광고 숏폼 겨울 공모전', h:'남이섬', c:'영상·숏폼',
+    d:'2027-01-31T23:59+09:00', r:'2027.02.08',
+    p:'총 9팀 — 대상 호텔정관루 2인 숙박(조식 포함) + 나미나리안 여권 2매(1년 무료 입장) + 짚와이어·모터보트 이용권 + 식당&카페 10만 원', a:0, g:['all'], f:true,
+    tg:'생성형 AI 영상 제작에 관심 있는 만 14세 이상 누구나 (중고생·대학생·일반인·외국인)',
+    fm:'16:9 가로형 또는 9:16 세로형 · 30초 이상 90초 미만 · MP4 · 1인 최대 5점',
+    ai:'생성형 AI 영상 · 주제 ① 겨울 남이섬 ② Winter Wonder Nami Island ③ 나무정령의 겨울나기 중 택 1',
+    ds:'겨울 남이섬을 주제로 AI 영상광고 숏폼을 만드는 공모전이에요. 개인 SNS에 전체 공개로 올리고 필수 해시태그를 단 뒤 온라인 신청서에 사용한 AI 도구와 활용 범위를 적어요.',
+    tp:['주제 3개 중 하나를 골라 겨울 남이섬의 한 장면을 중심으로 만드세요.','#남이섬 #남이섬AI영상공모전 #남이섬겨울 해시태그를 확인하세요.','심사는 기술성 30 + 창의성 30 + 작품성 40이에요.'],
+    u:'https://www.namisum.com/36'
+  },
+  {
+    i:'cheotseon', t:'첫선 — 제1회 AI 창작·메이커 등단전', h:'첫선(실속플러스) 운영팀', c:'AI 창작·등단',
+    d:'2027-01-31T23:59+09:00', r:'2027.02.05',
+    p:'총 20만 원 (1등 10만 · 2등 6만 · 3등 4만) + 수상자 인터뷰·리포트·등단관 등재 · 출품 무료', a:20, g:['all'], f:true,
+    tg:'만 14세 이상 누구나 (개인·팀)',
+    fm:'AI 활용 창작물·서비스·메이커 프로젝트 · 웹 3분 출품 폼 또는 오픈 API · 8분야(재테크·교육·게임·비즈니스·콘텐츠·힐링·생활·시·소설·에세이)',
+    ai:'AI 활용 창작물 필수 · 사용 AI 도구·활용 단계 공개',
+    ds:'AI로 만든 창작물과 서비스, 메이커 프로젝트를 뽑는 등단전이에요. 이미 공개한 본인 창작물도 낼 수 있고, 방문자 투표 60% + 운영팀 심사 40%로 뽑아요.',
+    tp:['이미 공개한 작품도 출품할 수 있어요.','사용 AI 도구와 활용 단계를 공개하면 심사에 도움이 돼요.'],
+    u:'https://cheotseon.com/'
+  },
+  {
+    i:'bipb', t:'제4회 B.I 국제 포스터 아트 비엔날레 — AI Creative Poster 부문', h:'갤러리비아이 · 남서울대', c:'이미지·포스터',
+    d:'2027-01-31T23:59+09:00', r:'2027.03.30',
+    p:'상금 없음 · 수상작 포함 100점 국제 전시(한국·미국·중국) · 판매 시 10%', a:0, g:['all'], f:true,
+    tg:'누구나 개인 (국적·나이 제한 없음 · 1인 최대 3점 · 출품료 없음)',
+    fm:'960px 높이 RGB 72dpi JPEG · 영문 파일명 First_Last_Country_PosterTitle',
+    ai:'AI 생성 포스터 전용 부문 — 사용 AI 도구와 활용 방법 명시 필수',
+    ds:'갤러리비아이와 남서울대가 여는 국제 포스터 비엔날레에 AI Creative Poster 부문이 있어요. AI가 핵심 창작에 쓰인 포스터를 이 부문으로 내면 돼요.',
+    tp:['파일명 형식을 영문으로 정확히 맞추세요.','사용 AI 도구와 활용 방법을 적어야 해요.','수상작은 한국·미국·중국 국제 전시에 걸려요.'],
+    u:'http://gallerybi.com/157'
+  },
+  {
+    i:'scene_bl', t:'2026 SCENE BL·로맨스판타지 숏드라마 공모전', h:'SCENE (씬)', c:'영상·숏드라마',
+    d:'2027-01-31T23:59+09:00', r:'2027.02 중순',
+    p:'총 90만 원 (대상 50만 · 최우수 30만 · 우수 10만) · 참가비 무료', a:90, g:['all'], f:true,
+    tg:'누구나 (SCENE 회원 · 개인·팀)',
+    fm:'BL·로맨스판타지 숏드라마 5화 이상 · 회당 본편 80초 이상 · 한국어 대사 또는 자막 · AI·실사 모두 가능',
+    ai:'AI·실사 모두 허용 (정지 이미지·낭독 중심·예고편·뮤직비디오만 있는 작품 불가)',
+    ds:'SCENE이 BL·로맨스판타지 장르 숏드라마를 뽑는 장르 공모전이에요. AI로 만들거나 실사로 찍은 작품 모두 가능하고, 1화부터 5화 이상을 SCENE에 올린 뒤 따로 신청해요.',
+    tp:['5화 이상·회당 80초 이상 분량을 먼저 계획하세요.','정지 이미지·낭독 중심은 심사에서 제외돼요.','SCENE 스튜디오에 작품을 등록한 뒤 공모전에 별도 신청하세요.'],
+    u:'https://scenedramas.com/competition'
+  },
+  {
+    i:'ai_manga', t:'제2회 AI MANGA 콘테스트', h:'AI MANGA (a-i-manga.com)', c:'만화·이미지',
+    d:'2027-01-31T23:59+09:00', r:'별도 발표',
+    p:'최우수상 5,000 JPY · 우수상 3,000 JPY · 입상 2,000 JPY (Amazon.co.jp 기프트카드)', a:5, g:['all'], f:true,
+    tg:'누구나 (해외 동일 조건 · 여러 편 가능, 수상은 1인 1작품)',
+    fm:'AI로 만든 100쪽 이내 완결 단편 만화',
+    ai:'AI로 제작한 만화',
+    ds:'AI로 만든 100쪽 이내의 완결 단편 만화를 뽑는 일본의 AI 만화 콘테스트예요. 해외 참가자도 같은 조건으로 참여할 수 있어요.',
+    tp:['100쪽 이내 ‘완결’ 단편이어야 해요.','여러 편을 내도 수상은 1인 1작품이에요.'],
+    u:'https://a-i-manga.com/ko/events/second-ai-manga-contest'
+  },
+  {
+    i:'naivy_best_2027_01', t:'1월 nAIver 베스트 AI 영상', h:'nAIvy (나이비)', c:'영상·AI',
+    d:'2027-01-31T23:59+09:00', r:'2027.02.08',
+    p:'총 100만 원 (1등 50만 · 2등 30만 · 3등 20만) + 참가상 10명 아메리카노 쿠폰', a:100, g:['all'], f:true,
+    tg:'제한 없음 (본인 제작 AI 영상 · 장르 무제한)',
+    fm:'접수 2027.01.01 00:00~01.31 23:59 · 유튜브·인스타 릴스·틱톡·스레드·X에 공개로 올린 영상 링크를 nAIvy에 프로젝트로 등록',
+    ai:'AI 영상이면 장르 무제한 (이전에 만든 영상도 이 기간에 올리면 가능)',
+    ds:'nAIvy의 12월 회차에 이어지는 1월 월간 공모전이에요. 1월 1일부터 접수가 열리고, 공개로 올린 AI 영상 링크를 nAIvy에 등록하면 돼요.',
+    tp:['1월 1일에 접수가 열려요 — 미리 영상을 준비해 두세요.','12월 회차와 같은 100만 원 규모 시상이에요.'],
+    u:'https://www.naivy.io/contests/best-2027-01'
+  },
+  {
+    i:'sls_character', t:'〈18만원-돈의 설계자 시즌 1〉 웹툰 캐릭터 & 네이밍 공모전', h:'(주)스페이스피플', c:'이미지·캐릭터',
+    d:'2027-02-25T23:59+09:00', r:'2027.03.10',
+    p:'총상금 2,000만 원 (캐릭터 대상 1,000만 · 금상 300만 · 은상 2×100만 / 네이밍 500만) · 참가비 1건 3만 원', a:2000, g:['all'], f:false,
+    tg:'성별·연령·학력·전공·경력 제한 없음 (1인 캐릭터 1건·네이밍 1건)',
+    fm:'캐릭터 디자인 9종 세트(JPG·PNG·PDF·PPT 등, RGB 300dpi 권장) 또는 네이밍 기획서',
+    ai:'생성형 AI 캐릭터 허용(공식 페이지 기준) · AI 사용 여부 표시 필수 · 제3자 공고에는 AI 불가 문구가 있어 접수 전 주최 확인 권장',
+    ds:'웹툰 〈18만원-돈의 설계자〉 시즌 1의 주인공 캐릭터와 웹툰 이름을 뽑는 공모전이에요. 생성형 AI로 만든 캐릭터도 출품할 수 있어요(AI 사용 여부 표시 필수).',
+    tp:['참가비가 분야당 3만 원이에요 — 접수 전에 결제를 준비하세요.','전신 정면·측면·표정 4종 이상 등 9개 항목을 한 세트로 내야 해요.','AI 규정 문구가 공고마다 다르게 보이므로 접수 전 주최측 확인을 권해요.'],
+    u:'https://slssp.co.kr/contest'
+  },
+  {
+    i:'compuz', t:"제3회 컴투스 글로벌 게임개발 공모전 '컴:온' — AI 게임 부문", h:'컴투스 · 컴투스홀딩스 · 게임문화재단', c:'게임·개발',
+    d:'2027-02-25T23:59+09:00', r:'별도 발표',
+    p:'총 4,000만 원 (대상 2,000만 · 최우수 800만 · 우수 4×300만)', a:4000, g:['all'], f:true,
+    tg:'만 14세 이상 개인·10인 팀',
+    fm:'기획서 + 5분 플레이 영상 · AI 대화·협력·대결 등 상호작용 게임',
+    ai:'AI 게임 부문 신설 (AI 대화·협력·대결 등 상호작용 게임)',
+    ds:'컴투스 글로벌 게임개발 공모전에 AI 게임 부문이 신설됐어요. AI 대화·협력·대결 같은 상호작용 게임을 기획서와 5분 플레이 영상으로 제출해요.',
+    tp:['5분 플레이 영상으로 게임의 재미를 보여 주세요.','기획서와 플레이 영상을 함께 준비하세요.'],
+    u:'https://on.com2us.com/'
+  },
+  {
+    i:'k_hiaiff', t:'제1회 K-헤리티지 국제 AI 영화제 (K-HIAIFF)', h:'(사)K헤리티지재단', c:'영상·영화',
+    d:'2027-02-28T18:00+09:00', r:'2027.04.10 시상식',
+    p:'총 9,000만 원 (상금·제작지원금·부상 · 그랑프리 3,000만 원 포함 · 10개 부문) · 출품료 단편 10만 원 / 장편 15만 원 / 학생 5만 원', a:9000, g:['all'], f:false,
+    tg:'국적·연령 제한 없음 (학생 부문 별도 · 2025-01-01 이후 완성작)',
+    fm:'AI 주요 창작 도구 필수 · K헤리티지 AI 재해석 · 단편(30분 이하)/장편/학생 · 온라인 또는 FilmFreeway 접수',
+    ai:'AI 주요 창작 도구 필수 — 주제: K헤리티지의 인공지능 기반 재해석 · 일반주제 7개·특별주제 3개',
+    ds:'사단법인 K헤리티지재단이 주최하고 국가유산청·서울특별시가 후원하는 대규모 국제 AI 영화제예요. 총상금·지원금 9,000만 원 규모로 K헤리티지 재해석 작품을 받아요.',
+    tp:['출품신청료가 있어요(단편 10만·장편 15만·학생 5만 원).','주제(일반 7개·특별 3개)를 먼저 확인하세요.','2025년 1월 1일 이후 완성작이 대상이에요.'],
+    u:'https://khf.kr/k_notice_01/?vid=18'
+  },
+  {
+    i:'ubuntu_house', t:'우분투하우스 AI 영상 공모전', h:'주식회사 우분투하우스', c:'영상·숏폼',
+    d:'2027-03-10T14:00+09:00', r:'2027.03.17',
+    p:'총상금 200만 원 상당 (1등 100만 원 · 2등 50만 원 · 참가상 10명 신세계상품권 5만 원권)', a:200, g:['all'], f:true,
+    tg:'만 19세 이상 성인 누구나 (작품 수 자유, 수상은 1인 1상)',
+    fm:'세로 9:16 · 20~40초 MP4 · 특허증 그림 필수 삽입 · 상상 장면에 ‘AI 연출 장면’ 표시 · 참가비 무료',
+    ai:'생성형 AI 필수 · 상상 장면에 “AI 연출 장면” 표시 · 해시태그 #우분투하우스 #주택마련 + 지정 문구',
+    ds:'인천 영종 우분투하우스가 여는 생성형 AI 숏폼 공모전이에요. 유튜브나 인스타그램에 전체 공개로 올리고 홈페이지에 링크를 접수해요.',
+    tp:['홈페이지의 특허증 그림을 영상에 꼭 넣으세요.','상상 장면에는 “AI 연출 장면” 표시를 해야 해요.','게시물은 6개월 이상 전체 공개로 유지해야 해요(수상작은 1년).'],
+    u:'https://xn--ln2bt3auz2asuh.com/house-preview/ai-video-entry.html'
+  },
+  {
+    i:'diaif', t:'제2회 대전국제AI영화제 (DIAIF) 2027', h:'대전영화협회 씬영사이', c:'영상·영화',
+    d:'2027-02-08T15:59+09:00', r:'2027.04.03 상영',
+    p:'현금 상금 없음 — 선정작 2027-04-03 대전 롯데시네마 상영 · 수상작 상장·상패 · 출품료 있음(극영화 $20~25, 실험·뮤직비디오 $12~16, 청소년 $10~15)', a:0, g:['all'], f:false,
+    tg:'누구나 (청소년 경쟁은 만 18세 이하, 대학생 제외)',
+    fm:'10분 이내(크레딧 포함) · 720p 이상(1080p 권장) · 영어 아닌 대사엔 영어 자막 · FilmFreeway/Festhome 제출',
+    ai:'생성형 AI의 실제 영상 제작 활용 필수 (AI를 소재로만 다룬 작품 불가, AI 100%·실사 혼합 모두 허용)',
+    ds:'대전국제AI영화제가 생성형 AI를 실제로 활용한 영상을 뽑아요. 마감은 2027년 2월 7일 23:59(PT) = 한국시간 2월 8일 15:59예요.',
+    tp:['출품료가 있으니 부문과 요금을 먼저 확인하세요.','영어 자막과 10분 이내 규격을 맞추세요.','부문: AI 내러티브 단편 / 실험·뉴미디어 / AI 뮤직비디오 / 청소년.'],
+    u:'https://diaiff.creatorlink.net/'
+  },
+  {
+    i:'kcaif', t:'제2회 K-CULTURE AI 국제영화제 2027 (KCAIF)', h:'사단법인 한국인공지능영화제협회 (KAIFA)', c:'영상·영화',
+    d:'2027-04-11T15:59+09:00', r:'2027.04.15',
+    p:'현금 상금 공고 미명시 · Grand Prize·Gold·Silver·Bronze·Honorable Mention·Special Jury Award · 출품료 $15(얼리버드 01-31까지)~$20', a:0, g:['all'], f:false,
+    tg:'전 세계 창작자 누구나 · 2025-01-01 이후 완성작 · 1인 최대 2편 · 기공개·수상작 가능',
+    fm:'초단편 3분 이하 / 단편 3분 초과~20분 / 확장 20분 초과 · 비영어 대사·내레이션엔 정확한 영어 자막 · 16개 카테고리 · FilmFreeway 접수',
+    ai:'AI 필수(창작의 주요 요소) — 어떤 AI 툴이든 허용',
+    ds:'한국인공지능영화제협회가 여는 K-CULTURE AI 국제영화제예요. 최종 마감은 2027년 4월 11일 15:59(한국시간), 얼리버드 마감(1월 31일)까지 내면 출품료가 $15예요.',
+    tp:['얼리버드 마감(1/31)까지 내면 출품료를 아낄 수 있어요.','영어 자막을 꼭 넣으세요.','시상식은 2027년 5월 1일 서울 강남 앙트레블에서 열려요.'],
+    u:'https://www.kcaif.net/'
+  },
+  {
+    i:'kaicon', t:'KAICON AI 국제 영화제 2027', h:'KAICON AI 영화제 조직위원회', c:'영상·영화',
+    d:'2027-04-25T23:59+09:00', r:'추후 발표',
+    p:'시상 규모 추후 발표 (2026년 제1회 총 1,100만 원 · 12개 장르 17팀)', a:0, g:['all'], f:null,
+    tg:'전 세계 창작자',
+    fm:'Full HD(1080p) 이상 권장 · MP4/MOV · 20분 이하 · 영어 자막 · FilmFreeway 접수',
+    ai:'생성형 AI를 작품 일부·전체에 활용(필수) · 사용 AI 도구 크레딧 명시',
+    ds:'전 세계 창작자를 대상으로 하는 KAICON AI 국제 영화제예요. AI 영화·애니·다큐·광고·뮤직비디오·아리랑 K컬처 등 다양한 장르를 받아요.',
+    tp:['영어 자막과 크레딧에 사용 AI 도구를 명시하세요.','시상 규모와 출품료는 공식 페이지에서 확인하세요.'],
+    u:'https://www.kaicon.kr/'
+  },
+  {
+    i:'siaff', t:'제6회 서울국제AI영화제 2027 (SIAFF)', h:'서울국제AI영화제 사무국', c:'영상·영화',
+    d:'2027-05-01T15:59+09:00', r:'2027.05.05',
+    p:'현금 상금 없음 · 상장·트로피(약 18개 부문) · 출품료 $20 (FilmFreeway Gold $15)', a:0, g:['all'], f:false,
+    tg:'전 세계 창작자 누구나 · 복수 작품·한 작품 여러 부문 출품 가능 · 비영어 작품은 정확한 영어 자막',
+    fm:'FilmFreeway 롤링 마감 01-31·02-28·03-31·최종 04-30 PT(한국시간 05-01 15:59) · 온라인 스크리너 접수',
+    ai:'AI 영상(어떤 AI 툴이든)',
+    ds:'서울국제AI영화제가 ‘K-Culture × AI’를 주제로 여는 국제 영화제예요. 롤링 마감이라 원하는 회차에 낼 수 있어요.',
+    tp:['롤링 마감이에요 — 일찍 낼수록 부담이 줄어요.','시상식 참석 어워드 위너 10편만 현장 상영돼요.','출품료 $20, Gold 회원은 $15예요.'],
+    u:'https://www.seoulaiff.com/'
+  },
+
+  /* ---------- 마감된 공고 (보관용 · ‘마감 지난 공고 보기’ ON에서만 표시) ---------- */
+  {
+    i:'busan_future_ai', t:'2026 부산 미래 직업·평생교육 AI 영상 공모전', h:'부산과학기술대 ANCHOR 사업단 · KNN', c:'영상·AI',
+    d:'2026-12-23T23:59+09:00', r:'2027.01.27', p:'총상금 210만 원 (1등 100만 원 · 총 4작품)', a:210, g:['all'], f:true,
+    tg:'부산의 미래 직업과 평생교육에 관심 있는 누구나 (개인 또는 팀)',
+    fm:'15~60초 가로형(16:9) MP4 · FHD(1920×1080) 이상 권장', ai:'AI 영상 제작',
+    ds:'부산의 미래 직업 또는 평생교육을 주제로 한 15~60초 AI 영상 공모전이에요.', tp:['다음 회차 공고가 열리면 규격을 다시 확인하세요.'], u:'https://bit.ly/4A2mJ2J'
+  },
+  {
+    i:'ybm_booster', t:'YBM 수능 영어 부스터 AI영상 공모전', h:'YBM', c:'영상·숏폼',
+    d:'2026-12-20T23:59+09:00', r:'2027.01.14', p:'총상금 500만 원 (대상 100만 원 · 총 19명)', a:500, g:['all'], f:true,
+    tg:'만 14세 이상 누구나 (1인 1작품)', fm:'5~30초 AI 영상 (9:16 또는 16:9, 1080p+) + 제작 캡처 5장', ai:'AI 영상 제작',
+    ds:'수능 영어 교재 ‘부스터’ 홍보 영상을 5~30초 AI로 만드는 공모전이에요.', tp:['다음 회차 공고가 열리면 규격을 다시 확인하세요.'], u:'https://www.ybmbooksam.com/s/i9l'
+  },
+  {
+    i:'aim_christmas', t:"AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전", h:'AiM 스튜디오', c:'음악·캐롤',
+    d:'2026-12-24T23:59+09:00', r:'별도 발표', p:'총상금 100만 원 (각 50만 원)', a:100, g:['all'], f:true,
+    tg:'AI 음악 제작에 관심 있는 누구나', fm:'장르 무관 크리스마스 AI 음악 (곡 수 무제한)', ai:'AI 음악',
+    ds:'AiM 스튜디오에 크리스마스 분위기의 AI 음악을 올리는 공모전이에요.', tp:['계절 공모전이라 매년 12월에 다시 열려요.'], u:'https://aimchart.co.kr/community/850902ec-0457-44bd-aae8-0483f8c972e9'
+  },
+  {
+    i:'gbse', t:'2026 사회연대경제 AI뮤직비디오(영상) 공모전', h:'경북 사회연대경제', c:'영상·뮤직비디오',
+    d:'2026-12-11T23:59+09:00', r:'2026.12.16', p:'경북 사회연대경제 시상', a:0, g:['all'], f:true,
+    tg:'참여 가능 연령·자격은 공고 확인', fm:'2분 이내 1920×1080 AI 뮤직비디오', ai:'AI 음원·영상',
+    ds:'사회연대경제의 가치를 AI 음원과 뮤직비디오로 풀어낸 공모전이에요.', tp:['마감된 공고예요 — 결과는 주최 측 공지를 확인하세요.'], u:'http://www.gbse.or.kr'
+  },
+  {
+    i:'ycu_shortform', t:'영진사이버대 YCU 숏폼 공모전', h:'영진사이버대학교', c:'영상·숏폼',
+    d:'2026-12-25T23:59+09:00', r:'2027.01.11', p:'총상금 425만 원 (대상 200만 · 최우수 100만 · 우수 2×50만 · 특별 5×5만)', a:425, g:['all'], f:true,
+    tg:'전 국민 누구나 (1인·팀당 1작품)', fm:'15~60초 세로 숏폼 · 9:16 · 1080×1920 이상 · AI 활용 시 영상 내 문구 표기 필수', ai:'AI 허용(표기 필수)',
+    ds:'영진사이버대학교가 여는 숏폼 공모전이에요.', tp:['결과는 2027년 1월 11일 발표 예정이에요.'], u:'https://www.ycc.ac.kr/kor/CMS/Board/Board.do?mCode=MN198&mode=view&mgr_seq=31&board_seq=55600'
+  },
+  {
+    i:'ttobong_ai_goods', t:'[또봉이통닭] AI 굿즈 인스타그램 공모전', h:'또봉이통닭', c:'이미지·굿즈',
+    d:'2026-12-27T23:59+09:00', r:'2026.12.28', p:'대상 10만 원 모바일 금액권 · 우수 2명 각 5만 원 · 참여상 10명 메뉴 모바일 상품권', a:10, g:['all'], f:true,
+    tg:'공개 인스타그램 계정을 가진 누구나 (1인 다수 출품 가능)', fm:'AI 이미지(JPG·PNG) 또는 SNS 영상 · 또봉이통닭 공식 로고 삽입 필수', ai:'AI 필수 — 상업적 이용 가능한 AI 서비스',
+    ds:'또봉이통닭 AI 굿즈를 인스타그램에 올리는 공모전이에요.', tp:['다음 시즌 공고가 올라오면 해시태그와 로고 규칙을 다시 확인하세요.'], u:'https://blog.naver.com/ttobo99/224524743253'
+  },
+  {
+    i:'gentok', t:'젠톡(GenTok) AI 로고송 공모전', h:'마크로젠 젠톡 (@toktok_gentok)', c:'음악·CM송',
+    d:'2026-12-27T23:59+09:00', r:'별도 발표', p:'총상금 160만 원 신세계 상품권 (대상 50만+공식 채택 · 우수 2×30만 · 특별 5×10만)', a:160, g:['all'], f:true,
+    tg:'누구나 (개인·팀 · 참가비 무료)', fm:'30초~1분 내외 AI 생성 음원 · ‘젠톡(GenTok)’ 1회 이상 필수 · 의료·질병·과장 표현 금지', ai:'AI 음악 필수 (Suno 등)',
+    ds:'마크로젠의 유전자 검사 서비스 젠톡 공식 로고송을 AI 음악 툴로 만드는 공모전이에요.', tp:['마감된 공고예요 — 당첨 결과는 주최 측 인스타그램을 확인하세요.'], u:'https://www.instagram.com/p/DguZYD0EkEz/'
+  }
+];
+
+/* =====================================================================
+   2) 유틸 — D-day (Asia/Seoul)
+   ===================================================================== */
+const KST_OFFSET = 9 * 3600 * 1000;
+const DAY_MS = 86400000;
+function kstDayIdx(ms){ return Math.floor((ms + KST_OFFSET) / DAY_MS); }
+function ddayInfo(dl, nowMs){
+  nowMs = nowMs || Date.now();
+  const t = Date.parse(dl);
+  const rem = t - nowMs;
+  const days = kstDayIdx(t) - kstDayIdx(nowMs);
+  if (rem <= 0) return { closed:true, cls:'closed', label:'마감', days, rem };
+  if (days <= 0) return { closed:false, cls:'today', label:'오늘 마감', days:0, rem };
+  if (days <= 7) return { closed:false, cls:'soon', label:'D-'+days, days, rem };
+  return { closed:false, cls:'calm', label:'D-'+days, days, rem };
+}
+const WD = ['일','월','화','수','목','금','토'];
+function fmtDdl(iso){
+  const d = new Date(iso);
+  const k = new Date(d.getTime() + KST_OFFSET);
+  const hh = String(k.getUTCHours()).padStart(2,'0'), mm = String(k.getUTCMinutes()).padStart(2,'0');
+  return `${k.getUTCFullYear()}.${String(k.getUTCMonth()+1).padStart(2,'0')}.${String(k.getUTCDate()).padStart(2,'0')} (${WD[k.getUTCDay()]}) ${hh}:${mm}`;
+}
+function fmtDdlShort(iso){
+  const d = new Date(iso);
+  const k = new Date(d.getTime() + KST_OFFSET);
+  return `${String(k.getUTCMonth()+1).padStart(2,'0')}.${String(k.getUTCDate()).padStart(2,'0')} ${WD[k.getUTCDay()]} 마감`;
+}
+function catClass(c){
+  if(/이미지|디자인|만화|동화|포스터/.test(c)) return 'c-img';
+  if(/음악/.test(c)) return 'c-mus';
+  if(/문학|스토리|동화|등단/.test(c)) return 'c-lit';
+  if(/개발|게임/.test(c)) return 'c-dev';
+  if(/기획|아이디어|채팅|청소년|역사/.test(c)) return 'c-etc';
+  return '';
+}
+function tagLabels(c){
+  const g = c.g || [];
+  const out = [];
+  if(g.includes('all')) out.push(['t-all','전 국민']);
+  if(g.includes('k12')) out.push(['t-k12','초·중·고']);
+  if(g.includes('univ')) out.push(['t-univ','대학생·대학원생']);
+  if(g.includes('region')) out.push(['t-region','지역 제한']);
+  out.push(c.f === true ? ['t-free','무료'] : c.f === false ? ['t-paid','참가비 있음'] : ['t-paid','참가비 확인 필요']);
+  return out;
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* =====================================================================
+   3) 상태 · 렌더
+   ===================================================================== */
+const state = { q:'', filter:'all', sort:'deadline', showClosed:false };
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+const FILTERS = [
+  ['all','전체'], ['all_people','전 국민'], ['k12','초·중·고'], ['univ','대학생·대학원생'], ['region','지역 제한'], ['free','무료'], ['soon','마감 임박']
+];
+function matchFilter(c, f, info){
+  if(f === 'all') return true;
+  if(f === 'all_people') return c.g.includes('all');
+  if(f === 'k12') return c.g.includes('k12');
+  if(f === 'univ') return c.g.includes('univ');
+  if(f === 'region') return c.g.includes('region');
+  if(f === 'free') return c.f === true;
+  if(f === 'soon') return !info.closed && info.days <= 7;
+  return true;
+}
+function passQuery(c, info, q){
+  if(!q) return true;
+  const hay = [c.t, c.h, c.p, c.c, c.tg, c.ai, c.ds, c.fm, c.i, tagLabels(c).map(x=>x[1]).join(' '), info.label].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
+function getList(){
+  const now = Date.now();
+  const rows = DATA.map(c => { const info = ddayInfo(c.d, now); return { c, info }; });
+  return rows;
+}
+function renderChips(){
+  const now = Date.now();
+  const rows = getList().filter(x => !x.info.closed);
+  const counts = {
+    all: rows.length,
+    all_people: rows.filter(x => x.c.g.includes('all')).length,
+    k12: rows.filter(x => x.c.g.includes('k12')).length,
+    univ: rows.filter(x => x.c.g.includes('univ')).length,
+    region: rows.filter(x => x.c.g.includes('region')).length,
+    free: rows.filter(x => x.c.f === true).length,
+    soon: rows.filter(x => x.info.days <= 7).length,
+  };
+  $('#chips').innerHTML = FILTERS.map(([k,label]) =>
+    `<button type="button" role="tab" aria-selected="${state.filter===k}" class="chip${k==='soon'?' chip-hot':''}${state.filter===k?' on':''}" data-f="${k}">${esc(label)}<small>${counts[k]}</small></button>`
+  ).join('');
+}
+function renderStats(){
+  const now = Date.now();
+  const rows = getList();
+  const open = rows.filter(x => !x.info.closed);
+  const today = open.filter(x => x.info.days === 0).length;
+  const soon = open.filter(x => x.info.days <= 7).length;
+  const totalM = open.reduce((s,x) => s + (x.c.a || 0), 0);
+  $('#heroStats').innerHTML =
+    `<span class="stat"><b>${open.length}</b>개 접수 중</span>` +
+    `<span class="stat hot"><b>${soon}</b>개 마감 임박 (D-7 이내)</span>` +
+    `<span class="stat"><b>${today}</b>개 오늘 마감</span>` +
+    `<span class="stat">상금 규모 합계 <b>${totalM.toLocaleString('ko-KR')}</b>만 원+</span>`;
+  const k = new Date(now + KST_OFFSET);
+  $('#baseDate').textContent = `기준 ${k.getUTCFullYear()}.${String(k.getUTCMonth()+1).padStart(2,'0')}.${String(k.getUTCDate()).padStart(2,'0')} ${String(k.getUTCHours()).padStart(2,'0')}:${String(k.getUTCMinutes()).padStart(2,'0')} KST 자동 계산`;
+}
+let lastList = [];
+function render(){
+  const now = Date.now();
+  const q = state.q.trim();
+  let rows = getList().map(x => ({ ...x, quick: q ? passQuery(x.c, x.info, q) : false }));
+  if(!state.showClosed) rows = rows.filter(x => !x.info.closed);
+  rows = rows.filter(x => matchFilter(x.c, state.filter, x.info) && passQuery(x.c, x.info, q));
+  const open = rows.filter(x => !x.info.closed);
+  const closed = rows.filter(x => x.info.closed);
+  if(state.sort === 'prize'){
+    open.sort((a,b) => (b.c.a||0) - (a.c.a||0) || Date.parse(a.c.d) - Date.parse(b.c.d));
+  } else {
+    open.sort((a,b) => Date.parse(a.c.d) - Date.parse(b.c.d));
+  }
+  closed.sort((a,b) => Date.parse(b.c.d) - Date.parse(a.c.d));
+  rows = open.concat(closed);
+  lastList = rows;
+  $('#resultCount').innerHTML = `<b>${rows.length}</b>개 공모전 · ${state.sort === 'prize' ? '상금 높은순' : '마감 임박순'}${q ? ` · ‘${esc(q)}’ 검색` : ''}`;
+  const grid = $('#grid');
+  if(!rows.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><b>찾는 공모전이 없어요 🏮</b>검색어나 필터를 바꿔 보세요. 마감된 공고를 보려면 ‘마감 지난 공고 보기’를 켜 주세요.</div>`;
+    return;
+  }
+  grid.innerHTML = rows.map(({ c, info }, idx) => {
+    const tags = tagLabels(c);
+    return `<article class="card${info.closed ? ' is-closed' : ''}" tabindex="0" role="button" data-id="${esc(c.i)}" aria-label="${esc(c.t)} 상세 보기" style="animation-delay:${Math.min(idx, 11) * 22}ms">
+      <div class="card-top">
+        <span class="cat ${catClass(c.c)}">${esc(c.c)}</span>
+        <span class="dday ${info.cls}">${esc(info.label)}</span>
+      </div>
+      <h3>${esc(c.t)}</h3>
+      <p class="host">${esc(c.h)}</p>
+      <p class="prize">${esc(c.p)}</p>
+      <div class="tags">${tags.map(([k,v]) => `<span class="tag ${k}">${esc(v)}</span>`).join('')}</div>
+      <div class="card-foot">
+        <span class="ddl">${esc(fmtDdlShort(c.d))}</span>
+        <span class="more">자세히 보기 →</span>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ---------- 모달 ---------- */
+let modalId = null, lastFocus = null;
+function villageHref(title){
+  return './village/?contest=' + encodeURIComponent(title);
+}
+function openModal(id, push){
+  const c = DATA.find(x => x.i === id); if(!c) return;
+  modalId = id;
+  const info = ddayInfo(c.d);
+  const tags = tagLabels(c);
+  $('#mBar').innerHTML = `<span class="cat ${catClass(c.c)}">${esc(c.c)}</span>${tags.map(([k,v]) => `<span class="tag ${k}">${esc(v)}</span>`).join('')}<span class="dday ${info.cls}">${esc(info.label)}</span>`;
+  $('#mTitle').textContent = c.t;
+  $('#mHost').textContent = c.h;
+  $('#mBody').innerHTML = `
+    <p class="m-summary">${esc(c.ds)}</p>
+    <div class="info-grid">
+      <div class="info wide"><b>💰 시상 · 상금</b><p>${esc(c.p)}</p></div>
+      <div class="info"><b>🎯 참가 대상</b><p>${esc(c.tg)}</p></div>
+      <div class="info"><b>🗓 일정</b><p>마감 ${esc(fmtDdl(c.d))} KST<br>발표 ${esc(c.r === '별도 발표' ? '주최 측 공지' : c.r)}</p></div>
+      <div class="info wide"><b>📐 출품 규격</b><p>${esc(c.fm)}</p></div>
+      <div class="info wide"><b>🤖 AI 규정</b><p>${esc(c.ai)}</p></div>
+    </div>
+    <div class="tips"><b>✨ 핵심 팁</b><ul>${(c.tp||[]).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
+  $('#mActions').innerHTML = `
+    <a class="btn btn-primary" href="${esc(c.u)}" target="_blank" rel="noopener">공식 페이지 바로가기 ↗</a>
+    <a class="btn btn-amber" href="${esc(villageHref(c.t))}">🏮 이 공모전 소원 빌러 가기</a>
+    <button class="btn btn-ghost" type="button" data-act="copy">🔗 링크 복사</button>
+    ${navigator.share ? '<button class="btn btn-ghost" type="button" data-act="share">📤 공유</button>' : ''}`;
+  lastFocus = document.activeElement;
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#mClose').focus({ preventScroll:true });
+  if(push !== false){ try{ history.replaceState(null, '', '#c=' + encodeURIComponent(id)); }catch(e){} }
+  $('#mBody').scrollTop = 0;
+}
+function closeModal(){
+  if(!modalId) return;
+  modalId = null;
+  $('#modal').hidden = true;
+  document.body.style.overflow = '';
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+}
+const toastEl = $('#toast'); let toastT = null;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    try{ const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; }
+    catch(e2){ return false; }
+  }
+}
+
+/* ---------- 이벤트 ---------- */
+const searchInput = $('#searchInput');
+searchInput.addEventListener('input', () => {
+  state.q = searchInput.value;
+  $('#searchbox').classList.toggle('has-q', !!state.q);
+  render();
+});
+$('#searchClear').addEventListener('click', () => { searchInput.value=''; state.q=''; $('#searchbox').classList.remove('has-q'); render(); searchInput.focus(); });
+$('#chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  state.filter = b.dataset.f; renderChips(); render();
+});
+$$('.sort-seg button').forEach(b => b.addEventListener('click', () => {
+  state.sort = b.dataset.sort;
+  $$('.sort-seg button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+}));
+$('#showClosed').addEventListener('change', (e) => { state.showClosed = e.target.checked; render(); });
+$('#grid').addEventListener('click', (e) => {
+  const card = e.target.closest('.card'); if(card) openModal(card.dataset.id);
+});
+$('#grid').addEventListener('keydown', (e) => {
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.card'); if(card){ e.preventDefault(); openModal(card.dataset.id); }
+});
+$('#mClose').addEventListener('click', closeModal);
+$$('#modal [data-close]').forEach(el => el.addEventListener('click', closeModal));
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && modalId) closeModal(); });
+$('#mActions').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-act]'); if(!b || !modalId) return;
+  const url = location.href.split('#')[0] + '#c=' + encodeURIComponent(modalId);
+  const c = DATA.find(x => x.i === modalId);
+  if(b.dataset.act === 'copy'){
+    const ok = await copyText(url);
+    toast(ok ? '🔗 이 공모전 링크를 복사했어요!' : '링크 복사에 실패했어요. 주소창의 링크를 복사해 주세요.');
+  } else if(b.dataset.act === 'share'){
+    try{ await navigator.share({ title: c.t + ' · 안 하고 뭐해? AI 공모전', text: c.t + ' — ' + c.p, url }); }
+    catch(err){ /* 취소 */ }
+  }
+});
+
+/* 해시로 열기 */
+function openFromHash(){
+  const h = location.hash || '';
+  const m = h.match(/^#c=(.+)$/);
+  if(m){ const id = decodeURIComponent(m[1]); if(DATA.some(x => x.i === id)) openModal(id, false); }
+}
+window.addEventListener('hashchange', openFromHash);
+
+/* =====================================================================
+   4) 합격 기원 사운드 주파수 — 따뜻한 앰비언트 미니 플레이어 (기본 OFF)
+   ===================================================================== */
+const PASS_PRESETS = {
+  f432: { hz:'432Hz', name:'집중 · 프롬프트 영감', desc:'차분한 밤바람 + 따뜻한 배음', base:108, chords:[[216,270,324,405],[180,216,270,324],[144,180,216,270]], bell:432, sparkle:false },
+  f528: { hz:'528Hz', name:'제출 직전 기적 · 합격 기원', desc:'부드러운 벨 오버톤 + 황금빛 물결', base:132, chords:[[264,330,396,495],[220,264,330,396],[176,220,264,330]], bell:528, sparkle:false },
+  f777: { hz:'777Hz', name:'럭키 당첨 기원', desc:'유쾌한 스파클 패드 · 재미로 듣는 사운드', base:129.5, chords:[[194.25,242.6,291.4,388.5],[161.9,242.6,291.4,388.5],[174.6,218.3,261.6,349.2]], bell:777, sparkle:true }
+};
+class PassAmbience {
+  constructor(){ this.ctx=null; this.on=false; this.key=null; this.vol=0.55; this.nodes=[]; this.timers=[]; this.reverb=null; this.dry=null; this.out=null; }
+  _noise(sec, kind){
+    const ctx=this.ctx, sr=ctx.sampleRate, len=Math.floor(sr*sec), buf=ctx.createBuffer(1,len,sr), d=buf.getChannelData(0);
+    let last=0,b0=0,b1=0,b2=0;
+    for(let i=0;i<len;i++){ const w=Math.random()*2-1;
+      if(kind==='brown'){ last=(last+0.02*w)/1.02; d[i]=last*3.2; }
+      else if(kind==='pink'){ b0=0.99765*b0+w*0.099046; b1=0.963*b1+w*0.2965164; b2=0.57*b2+w*1.0526913; d[i]=(b0+b1+b2+w*0.1848)*0.16; }
+      else d[i]=w*0.5;
+    }
+    const fade=Math.floor(sr*0.03);
+    for(let i=0;i<fade;i++){ const k=i/fade; d[i]*=k; d[len-1-i]*=k; }
+    return buf;
+  }
+  _impulse(sec, decay){
+    const ctx=this.ctx, sr=ctx.sampleRate, len=Math.floor(sr*sec), buf=ctx.createBuffer(2,len,sr);
+    for(let c=0;c<2;c++){ const d=buf.getChannelData(c); let lp=0;
+      for(let i=0;i<len;i++){ const t=i/len; lp=lp*0.86+(Math.random()*2-1)*0.14; d[i]=lp*Math.pow(1-t,decay)*(i<sr*0.015?i/(sr*0.015):1); }
+    }
+    return buf;
+  }
+  _ensure(){
+    if(this.ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false;
+    try{
+      const ctx = new AC(); this.ctx = ctx;
+      this.out = ctx.createGain(); this.out.gain.value = this.vol * 0.5; this.out.connect(ctx.destination);
+      this.reverb = ctx.createConvolver(); try{ this.reverb.buffer = this._impulse(4.2, 2.4); }catch(e){ this.reverb = null; }
+      this.dry = ctx.createGain(); this.dry.gain.value = 0.82; this.dry.connect(this.out);
+      if(this.reverb){ this.wet = ctx.createGain(); this.wet.gain.value = 0.5; this.reverb.connect(this.wet); this.wet.connect(this.out); }
+      return true;
+    }catch(e){ this.ctx = null; return false; }
+  }
+  _padCost(){ return 0; }
+  _track(n){ this.nodes.push(n); return n; }
+  _buildPad(chord, when, dur){
+    const ctx = this.ctx;
+    const bus = ctx.createGain(); bus.gain.value = 0;
+    const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 1150; lp.Q.value = 0.25;
+    bus.connect(lp); lp.connect(this.dry);
+    if(this.reverb){ const send = ctx.createGain(); send.gain.value = 0.55; lp.connect(send); send.connect(this.reverb); }
+    // slow filter breathing
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.06 + Math.random()*0.03;
+    const lg = ctx.createGain(); lg.gain.value = 260; lfo.connect(lg); lg.connect(lp.frequency); lfo.start(when); lfo.stop(when + dur + 6);
+    const t = dur;
+    chord.forEach((f, i) => {
+      [-1, 1].forEach((det) => {
+        const o = ctx.createOscillator();
+        o.type = i % 2 === 0 ? 'sine' : 'triangle';
+        o.frequency.value = f;
+        o.detune.value = det * (4 + Math.random()*4);
+        const g = ctx.createGain(); g.gain.value = [0.055, 0.038, 0.03, 0.022][i] || 0.02;
+        o.connect(g); g.connect(bus);
+        o.start(when); o.stop(when + t + 6);
+      });
+    });
+    // warm sub
+    const sub = ctx.createOscillator(); sub.type='sine'; sub.frequency.value = chord[0] / 2;
+    const sg = ctx.createGain(); sg.gain.value = 0.05; sub.connect(sg); sg.connect(bus);
+    sub.start(when); sub.stop(when + t + 6);
+    bus.gain.setValueAtTime(0.0001, when);
+    bus.gain.linearRampToValueAtTime(1, when + 4.2);
+    bus.gain.setValueAtTime(1, when + t - 4.5);
+    bus.gain.linearRampToValueAtTime(0.0001, when + t);
+    this._track(bus);
+    return { bus, lp, t0: when, t1: when + t };
+  }
+  _ping(freq, gain, decay, pan, when){
+    if(!this.ctx) return;
+    const ctx = this.ctx, t = when || ctx.currentTime;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    [[1,1],[2.0,0.22],[3.01,0.07]].forEach(([p, a]) => {
+      const o = ctx.createOscillator(); o.type='sine'; o.frequency.value = freq * p;
+      const pg = ctx.createGain(); pg.gain.value = a; o.connect(pg); pg.connect(g); o.start(t); o.stop(t + decay + 0.1);
+    });
+    let node = g;
+    if(ctx.createStereoPanner){ const pn = ctx.createStereoPanner(); pn.pan.value = pan || 0; g.connect(pn); node = pn; }
+    node.connect(this.dry);
+    if(this.reverb){ const s = ctx.createGain(); s.gain.value = 0.9; node.connect(s); s.connect(this.reverb); }
+  }
+  async toggle(key){
+    if(this.on && this.key === key){ this.stop(); return false; }
+    return this.start(key);
+  }
+  async start(key){
+    const preset = PASS_PRESETS[key]; if(!preset) return false;
+    if(!this._ensure()) return false;
+    try{ await this.ctx.resume(); }catch(e){}
+    this.stop(true);
+    this.key = key; this.on = true;
+    const ctx = this.ctx, t0 = ctx.currentTime + 0.05;
+    this.session = { master: ctx.createGain() };
+    this.session.master.gain.setValueAtTime(0.0001, t0);
+    this.session.master.gain.linearRampToValueAtTime(1, t0 + 2.4);
+    this.session.master.connect(this.out);
+    const session = this.session;
+    // route pad/ping/ambient through session master: temporarily point dry/reverb into session
+    this.dry.disconnect(); this.dry.connect(session.master);
+    if(this.wet){ try{ this.wet.disconnect(); this.wet.connect(session.master); }catch(e){} }
+    // ambient bed: soft night wind + water
+    const wind = ctx.createBufferSource(); wind.buffer = this._noise(6,'brown'); wind.loop = true;
+    const wlp = ctx.createBiquadFilter(); wlp.type='lowpass'; wlp.frequency.value = 380; wlp.Q.value = 0.4;
+    const wg = ctx.createGain(); wg.gain.value = 0.09; wind.connect(wlp); wlp.connect(wg); wg.connect(session.master);
+    const wl = ctx.createOscillator(); wl.frequency.value = 0.07; const wlg = ctx.createGain(); wlg.gain.value = 0.035; wl.connect(wlg); wlg.connect(wg.gain); wl.start(t0);
+    const water = ctx.createBufferSource(); water.buffer = this._noise(5,'pink'); water.loop = true;
+    const wbp = ctx.createBiquadFilter(); wbp.type='bandpass'; wbp.frequency.value = 620; wbp.Q.value = 0.7;
+    const wg2 = ctx.createGain(); wg2.gain.value = 0.025; water.connect(wbp); wbp.connect(wg2); wg2.connect(session.master);
+    wind.start(t0); water.start(t0);
+    this._track(wind); this._track(water); this._track(wl);
+    // sub drone at preset base (soft)
+    const drone = ctx.createOscillator(); drone.type='sine'; drone.frequency.value = preset.base;
+    const dg = ctx.createGain(); dg.gain.value = 0.05; drone.connect(dg); dg.connect(session.master); drone.start(t0); this._track(drone);
+    const drone2 = ctx.createOscillator(); drone2.type='sine'; drone2.frequency.value = preset.base * 1.5;
+    const dg2 = ctx.createGain(); dg2.gain.value = 0.022; drone2.connect(dg2); dg2.connect(session.master); drone2.start(t0); this._track(drone2);
+    // chord cycle
+    const cycle = 9.5, dur = cycle + 5.5;
+    let ci = 0;
+    const scheduleChord = () => {
+      if(!this.on || this.key !== key) return;
+      const now = ctx.currentTime + 0.15;
+      const chord = preset.chords[ci % preset.chords.length]; ci++;
+      const pad = this._buildPad(chord, now, dur);
+      const tid = setTimeout(() => { try{ pad.bus.disconnect(); }catch(e){} }, dur * 1000 + 6500);
+      this.timers.push(tid);
+    };
+    scheduleChord();
+    const cTimer = setInterval(scheduleChord, cycle * 1000); this.timers.push(cTimer);
+    // gentle distant bells
+    const ping = () => {
+      if(!this.on || this.key !== key) return;
+      const scale = [1, 1.5, 2, 1.25, 1.333];
+      const f = preset.bell * scale[Math.floor(Math.random()*scale.length)];
+      this._ping(f, preset.sparkle ? 0.022 : 0.018, 5.2, (Math.random()-0.5)*1.2, ctx.currentTime + 0.05);
+      if(preset.sparkle && Math.random() < 0.6){
+        setTimeout(() => { if(this.on && this.key === key) this._ping(f * 1.5, 0.012, 3.2, (Math.random()-0.5), ctx.currentTime); }, 420 + Math.random()*500);
+      }
+      const tid = setTimeout(ping, 4200 + Math.random() * 3600); this.timers.push(tid);
+    };
+    const firstPing = setTimeout(ping, 1800); this.timers.push(firstPing);
+    return true;
+  }
+  stop(immediate){
+    if(this.timers.length){ this.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); this.timers = []; }
+    if(this.session){
+      const s = this.session; this.session = null;
+      try{
+        const t = this.ctx.currentTime;
+        s.master.gain.cancelScheduledValues(t);
+        s.master.gain.setValueAtTime(Math.max(0.0001, s.master.gain.value), t);
+        s.master.gain.linearRampToValueAtTime(0.0001, t + (immediate ? 0.25 : 1.6));
+        setTimeout(() => { try{ s.master.disconnect(); }catch(e){} }, immediate ? 400 : 1900);
+        this.dry.disconnect(); this.dry.connect(this.out);
+        if(this.wet){ try{ this.wet.disconnect(); this.wet.connect(this.out); }catch(e){} }
+      }catch(e){}
+    }
+    this.nodes.forEach(n => { try{ if(n.stop) n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} }); this.nodes = [];
+    this.on = false;
+    if(!immediate) this.key = null;
+  }
+  setVolume(v){
+    this.vol = v;
+    if(this.out && this.ctx){ try{ this.out.gain.setTargetAtTime(v * 0.5, this.ctx.currentTime, 0.08); }catch(e){} }
+  }
+}
+const pass = new PassAmbience();
+function renderFreqPresets(){
+  $('#fpPresets').innerHTML = Object.entries(PASS_PRESETS).map(([k,p]) =>
+    `<button type="button" class="fp-btn" data-key="${k}" aria-pressed="false"><span class="hz">${p.hz}</span><span class="fp-tx"><b>${esc(p.name)}</b><small>${esc(p.desc)}</small></span></button>`).join('');
+}
+function syncFreqUI(){
+  const on = pass.on, key = pass.key;
+  $('#freqFab').classList.toggle('playing', on);
+  $('#freqPanel').classList.toggle('playing', on);
+  $('#freqFabTxt').textContent = on ? PASS_PRESETS[key].hz + ' · ' + PASS_PRESETS[key].name : '합격 기원 주파수';
+  $('#fpNow').textContent = on ? PASS_PRESETS[key].hz + ' 재생 중' : 'OFF';
+  $('#fpVizTxt').textContent = on ? (PASS_PRESETS[key].hz + ' — ' + PASS_PRESETS[key].desc) : '기분 전환 · 집중 · 합격 기원용';
+  $$('#fpPresets .fp-btn').forEach(b => { const active = on && b.dataset.key === key; b.classList.toggle('on', active); b.setAttribute('aria-pressed', String(active)); });
+}
+renderFreqPresets();
+$('#freqFab').addEventListener('click', () => {
+  const p = $('#freqPanel'); const willOpen = p.hidden;
+  p.hidden = !willOpen; $('#freqFab').setAttribute('aria-expanded', String(willOpen));
+});
+$('#fpPresets').addEventListener('click', async (e) => {
+  const b = e.target.closest('.fp-btn'); if(!b) return;
+  const ok = await pass.toggle(b.dataset.key);
+  syncFreqUI();
+  if(pass.on) toast('🎧 ' + PASS_PRESETS[pass.key].hz + ' — ' + PASS_PRESETS[pass.key].name + ' (기분 전환·집중·합격 기원용 사운드)');
+  else if(!ok && b.dataset.key) toast('이 브라우저에서는 소리를 낼 수 없어요 🔇');
+});
+$('#fpStop').addEventListener('click', () => { pass.stop(); syncFreqUI(); toast('■ 사운드를 멈췄어요'); });
+$('#fpVol').addEventListener('input', (e) => { pass.setVolume(Number(e.target.value) / 100); });
+
+/* ---------- 시작 ---------- */
+renderChips(); renderStats(); render(); openFromHash();
+window.__contestHub = { DATA, state, render, openModal, closeModal, ddayInfo, pass, syncFreqUI, get list(){ return lastList; } };
+})();
+</script>
+</body>
+</html>
