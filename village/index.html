@@ -311,7 +311,14 @@ a{ color:inherit; }
 .fp-controls input[type=range]{ flex:1 1 auto; accent-color:#f59e0b; min-width:0; }
 .fp-stop{ flex:0 0 auto; height:34px; padding:0 11px; border-radius:10px; border:1px solid rgba(255,205,130,.32); background:rgba(255,255,255,.07); color:#ffe4b8; font-size:11.6px; font-weight:800; }
 .fp-stop:hover{ background:rgba(255,255,255,.14); }
-@media (max-width:430px){ .freq-fab .freq-txt{ display:none; } .freq-fab{ padding:0 10px; } }
+@media (max-width:430px){ .freq-fab .freq-txt{ display:none; } .freq-fab{ padding:0 10px; } .freq-fab.pending .freq-txt, .freq-fab.muted .freq-txt{ display:inline; font-size:11px; } .freq-fab.pending, .freq-fab.muted{ padding:0 12px 0 9px; } }
+/* v3.1 BGM 자동재생 — 첫 터치 대기 라벨 (정적·차분, 펄스/번쩍임 없음) */
+.freq-fab.pending{ border-color:rgba(255,230,180,.55); }
+.freq-fab.pending .ringwrap i{ display:none; }
+.bgm-tip{ position:absolute; right:12px; bottom:calc(134px + env(safe-area-inset-bottom)); z-index:34; max-width:min(262px, calc(100vw - 24px)); padding:7px 12px; border-radius:14px; background:rgba(15,10,40,.74); border:1px solid rgba(255,215,160,.26); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); color:#ffe9c8; font-size:11.2px; font-weight:700; line-height:1.45; letter-spacing:-.01em; word-break:keep-all; box-shadow:0 10px 26px rgba(0,0,0,.4); opacity:0; transition:opacity .9s ease; pointer-events:none; }
+.bgm-tip.show{ opacity:.95; }
+@media (max-width:430px){ .bgm-tip{ bottom:calc(186px + env(safe-area-inset-bottom)); } }
+#app.bgm-waiting #hint{ opacity:0; }
 
 @media (max-width:430px){
   .brand{ padding:7px 11px 7px 8px; gap:6px; border-radius:16px; }
@@ -343,6 +350,10 @@ a{ color:inherit; }
 .v-tag{ position:absolute; left:0; top:0; transform:translate(-50%,-100%); padding:2px 8px; border-radius:999px; background:rgba(15,10,40,.58); border:1px solid rgba(255,215,160,.28); color:#fff3dd; font-size:10.8px; font-weight:700; line-height:1.4; white-space:nowrap; text-shadow:0 1px 4px rgba(0,0,0,.6); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:.9; transition:opacity .3s; max-width:132px; overflow:hidden; text-overflow:ellipsis; }
 .v-tag.hidden{ opacity:0; }
 .v-tag::after{ content:""; position:absolute; left:50%; bottom:-4px; width:6px; height:6px; margin-left:-3px; transform:rotate(45deg); background:rgba(15,10,40,.58); border-right:1px solid rgba(255,215,160,.28); border-bottom:1px solid rgba(255,215,160,.28); }
+/* v3.1 마을 주민 NPC 이름표 — 실제 접속자와 은은하게 구분 */
+.v-tag.npc-tag{ background:rgba(15,10,40,.44); border-color:rgba(255,215,160,.2); font-weight:600; font-size:9.6px; opacity:.8; padding:2px 6px 2px 5px; letter-spacing:-.01em; }
+.v-tag.npc-tag.hidden{ opacity:0; }
+.v-tag.npc-tag .npc-dot{ display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:4px; vertical-align:1px; box-shadow:0 0 6px rgba(255,220,160,.3); }
 .mp-badge{ position:absolute; left:12px; top:calc(94px + env(safe-area-inset-top)); z-index:31; display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:5px 12px; border-radius:999px; font-size:11.6px; font-weight:700; letter-spacing:-.01em; color:#fff2dc; background:rgba(15,10,40,.62); border:1px solid rgba(255,215,160,.24); backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%); box-shadow:0 6px 18px rgba(0,0,0,.34); white-space:nowrap; transition:border-color .2s, background .2s, transform .15s; max-width:calc(100vw - 24px); }
 .mp-badge:hover{ border-color:rgba(255,215,160,.55); background:rgba(24,16,58,.78); }
 .mp-badge:active{ transform:scale(.97); }
@@ -545,9 +556,10 @@ a{ color:inherit; }
     <span class="ringwrap" aria-hidden="true"><span>🎧</span><i></i><i></i><i></i></span>
     <span class="freq-txt" id="freqFabTxt">합격 주파수</span>
   </button>
+  <div id="bgmTip" class="bgm-tip" aria-hidden="true">🎵 화면을 터치하면 합격 주파수가 흘러요</div>
   <div id="freqPanel" class="freq-panel" hidden>
     <div class="fp-head"><b>🎧 합격 기원 사운드 주파수</b><span id="fpNow">OFF</span></div>
-    <p class="fp-sub">기분 전환 · 집중 · 합격 기원용 사운드예요. 의학적·과학적 효능이 증명된 소리는 아니고, 밤에 틀어 두고 작업하기 좋은 포근한 앰비언트 음악이에요. (기본 OFF · 누르면 재생)</p>
+    <p class="fp-sub">기분 전환 · 집중 · 합격 기원용 사운드예요. 의학적·과학적 효능이 증명된 소리는 아니고, 밤에 틀어 두고 작업하기 좋은 포근한 앰비언트 음악이에요. (마을에 들어오면 자동으로 흘러요 · 멈추려면 아래 ■ 정지)</p>
     <div class="fp-presets" id="fpPresets"></div>
     <div class="fp-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="fpVizTxt">기분 전환 · 집중 · 합격 기원용</span></div>
     <div class="fp-controls">
@@ -3064,6 +3076,104 @@ function updateAvatar(dt, t) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  v3.1 마을 주민 NPC 4명 — 로컬 전용 (Firebase·동접 배지에 절대 안 씀)   */
+/* ------------------------------------------------------------------ */
+/* 동선은 실제 마을 좌표로 검증한 안전 웨이포인트만 쓴다.
+   연못(반경 7.0+석등)·다리·공모전 누각·대나무숲 정자·종루·안내판·석등·나무를 모두 피함. */
+const NPC_DEFS = [
+  { id: 'dalbit', name: '달빛', color: 0xff6f91, speed: 0.72, pause: [1.9, 3.4], gait: 2.6, gaze: [[0, 0]],
+    route: [[-3.37, 8.34], [-2.18, 8.73], [-0.94, 8.95], [0.0, 9.0], [0.94, 8.95], [2.18, 8.73], [2.48, 8.65], [2.47, 9.90], [1.77, 10.05], [0.0, 10.2], [-1.77, 10.05], [-3.15, 9.70], [-3.95, 8.09]] },
+  { id: 'sowonbyul', name: '소원별', color: 0x4aaaff, speed: 0.86, pause: [2.4, 3.8], gait: 3.0, gaze: [[-9.4, -6.8], [0, 0]],
+    route: [[-4.4, -9.6], [-5.4, -9.3], [-5.8, -10.8], [-5.4, -12.2], [-4.2, -12.0], [-4.0, -10.8]] },
+  { id: 'yeondeung', name: '연등지기', color: 0xffd700, speed: 0.64, pause: [2.6, 4.0], gait: 2.4, gaze: [[8.6, -8.8], [0, 0]],
+    route: [[1.0, -10.6], [2.3, -10.9], [3.2, -12.2], [1.6, -13.1], [0.4, -12.6], [0.6, -11.4]] },
+  { id: 'cheongpung', name: '청풍', color: 0x4dd8b0, speed: 0.8, pause: [2.0, 3.4], gait: 2.8, gaze: [[11.0, 3.2], [0, 0]],
+    route: [[3.6, 10.4], [4.6, 9.4], [6.0, 9.9], [8.2, 9.6], [10.3, 9.4], [8.4, 11.0], [6.0, 12.4], [4.4, 11.8]] },
+];
+const NPC = [];
+function npcRand(a, b) { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }
+function npcInit() {
+  const host = document.getElementById('visitorTags');
+  NPC_DEFS.forEach((def, i) => {
+    const rig = buildAvatarRig(def.color);
+    const r0 = def.route[0], r1 = def.route[1];
+    const tagEl = document.createElement('div');
+    tagEl.className = 'v-tag npc-tag hidden';
+    const dot = document.createElement('i'); dot.className = 'npc-dot';
+    dot.style.background = '#' + ('000000' + (def.color >>> 0).toString(16)).slice(-6);
+    tagEl.appendChild(dot); tagEl.appendChild(document.createTextNode('마을주민 · ' + def.name));
+    if (host) host.appendChild(tagEl);
+    const n = {
+      def, rig, tagEl,
+      x: r0[0], z: r0[1],
+      heading: Math.atan2(r1[0] - r0[0], r1[1] - r0[1]),
+      wi: 1, waitLeft: 0.3 + i * 0.6, gaze: null, gazeIdx: i % def.gaze.length,
+      phase: i * 1.37, moving: false, sx: -999, sy: -999,
+    };
+    rig.root.position.set(n.x, heightAt(n.x, n.z), n.z);
+    rig.root.rotation.y = n.heading;
+    scene.add(rig.root);
+    NPC.push(n);
+  });
+}
+/* 멈춰 설 때는 가까운 연못·누각·정자·종루 쪽을 바라본다 */
+function npcPickGaze(n) {
+  const list = n.def.gaze; let best = list[n.gazeIdx % list.length], bd = 1e9;
+  for (let k = 0; k < list.length; k++) {
+    const g = list[(n.gazeIdx + k) % list.length];
+    const d = Math.hypot(g[0] - n.x, g[1] - n.z);
+    if (d < bd) { bd = d; best = g; }
+  }
+  n.gazeIdx++;
+  return best;
+}
+function npcTurn(cur, want, maxStep) {
+  let d = want - cur; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
+  return cur + clamp(d, -maxStep, maxStep);
+}
+function updateNpcs(dt, t) {
+  if (!NPC.length) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  for (let i = 0; i < NPC.length; i++) {
+    const n = NPC[i], def = n.def;
+    let moved = false;
+    if (n.waitLeft > 0) {
+      n.waitLeft -= dt;
+      if (n.gaze) n.heading = npcTurn(n.heading, Math.atan2(n.gaze[0] - n.x, n.gaze[1] - n.z), dt * 1.6);
+      if (n.waitLeft <= 0) n.gaze = null;
+    } else {
+      const wp = def.route[n.wi];
+      const dx = wp[0] - n.x, dz = wp[1] - n.z, d = Math.hypot(dx, dz);
+      if (d < 0.05) {
+        n.waitLeft = def.pause[0] + (def.pause[1] - def.pause[0]) * npcRand(n.wi, i + 1);
+        n.gaze = npcPickGaze(n);
+        n.wi = (n.wi + 1) % def.route.length;
+      } else {
+        const step = Math.min(d, def.speed * dt);
+        n.x += (dx / d) * step; n.z += (dz / d) * step; moved = true;
+        n.heading = npcTurn(n.heading, Math.atan2(dx, dz), dt * 3.4);
+        n.phase += step * def.gait * 2.6;   /* 걸음 속도에 맞춘 부드러운 보행 바운스 */
+      }
+    }
+    n.moving = moved;
+    const y = heightAt(n.x, n.z);
+    n.rig.root.position.set(n.x, y, n.z);
+    n.rig.root.rotation.y = n.heading;
+    poseAvatarRig(n.rig, n.phase, moved, t + i * 1.7);
+    _pv.set(n.x, y + 1.62, n.z).project(camera);
+    const behind = _pv.z > 1 || _pv.z < -1;
+    const sx = (_pv.x * 0.5 + 0.5) * w, sy = (-_pv.y * 0.5 + 0.5) * h;
+    const show = !behind && sx > 50 && sx < w - 50 && sy > 76 && sy < h - 88;
+    if (show) { n.tagEl.style.left = sx.toFixed(1) + 'px'; n.tagEl.style.top = sy.toFixed(1) + 'px'; n.sx = sx; n.sy = sy; }
+    else { n.sx = -999; n.sy = -999; }
+    n.tagEl.classList.toggle('hidden', !show);
+  }
+}
+function npcState() {
+  return NPC.map((n) => ({ id: n.def.id, name: n.def.name, color: n.def.color, x: +n.x.toFixed(2), z: +n.z.toFixed(2), y: +heightAt(n.x, n.z).toFixed(2), heading: +n.heading.toFixed(2), wi: n.wi, moving: n.moving, waiting: n.waitLeft > 0, waitLeft: +Math.max(0, n.waitLeft).toFixed(2), screen: { x: Math.round(n.sx), y: Math.round(n.sy) }, tagHidden: n.tagEl ? n.tagEl.classList.contains('hidden') : true, route: n.def.route.map((p) => ({ x: p[0], z: p[1] })) }));
+}
+
+/* ------------------------------------------------------------------ */
 /*  Water ripples · click fx · bell shockwave                          */
 /* ------------------------------------------------------------------ */
 function addWaterRipple(x, z, strength = 1, ageOffset = 0) {
@@ -3870,6 +3980,98 @@ class PassAmbience {
 }
 const pass = new PassAmbience();
 let freqRippleT = null;
+
+/* ------------------------------------------------------------------ */
+/*  v3.1 BGM 자동 재생 + 첫 터치 즉시 해금                                */
+/*  · 들어오자마자 합격 주파수(기본 528Hz)와 마을 앰비언스를 바로 시도      */
+/*  · 브라우저가 막으면(suspended) 조용히 '🎵 소리 켜기'로 기다리다가        */
+/*    화면 첫 터치(pointerdown/touchstart/click) 순간 부드럽게 페이드인      */
+/*  · 사용자가 직접 끄면(userMuted) 다시는 자동으로 켜지 않음               */
+/* ------------------------------------------------------------------ */
+const BGM_DEFAULT_KEY = 'f528';
+const bgm = { state: 'idle', userMuted: false, key: BGM_DEFAULT_KEY, unlockedAt: -1e9, listenersOn: false };
+const BGM_UNLOCK_EVENTS = ['pointerdown', 'touchstart', 'click'];
+function bgmSleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+function bgmEnsureRipple() {
+  if (!freqRippleT) freqRippleT = setInterval(() => { if (pass.on && !cinema.active) addWaterRipple(0, 0.3, 0.5); }, 1500);
+}
+function bgmPending() { return bgm.state === 'pending' && !pass.on && !bgm.userMuted; }
+function bgmApplyUI() {
+  syncFreqUI();
+  bgmSyncSoundBtn();
+  const tip = document.getElementById('bgmTip');
+  const panel = document.getElementById('freqPanel');
+  const showTip = bgmPending() && !(panel && !panel.hidden);
+  if (tip) { tip.classList.toggle('show', showTip); tip.setAttribute('aria-hidden', showTip ? 'false' : 'true'); }
+  const app = document.getElementById('app');
+  if (app) app.classList.toggle('bgm-waiting', showTip);
+}
+function bgmSyncSoundBtn() {
+  const btn = $('#soundBtn'); if (!btn) return;
+  const on = !!(audio.on || pass.on);
+  const pending = !on && bgmPending();
+  btn.classList.toggle('on', on);
+  btn.setAttribute('aria-pressed', String(on));
+  const ic = $('#soundIcon'), lb = $('#soundLabel'), sh = $('#soundLabelShort');
+  if (ic) ic.textContent = on ? '🔊' : (pending ? '🎵' : '🔇');
+  if (lb) lb.textContent = on ? '사운드 ON' : (pending ? '소리 켜기' : '사운드 OFF');
+  if (sh) sh.textContent = on ? 'ON' : (pending ? '켜기' : 'OFF');
+  btn.setAttribute('aria-label', on ? '사운드 끄기' : '소리 켜기');
+}
+function bgmUnlockHandler() {
+  bgm.unlockedAt = nowMs();
+  bgmDisarmUnlock();
+  if (bgm.userMuted) { bgmApplyUI(); return; }
+  bgm.startPromise = bgmTryStart({ toast: true });
+}
+function bgmArmUnlock() {
+  if (bgm.listenersOn) return; bgm.listenersOn = true;
+  BGM_UNLOCK_EVENTS.forEach((ev) => window.addEventListener(ev, bgmUnlockHandler, { once: true, capture: true, passive: true }));
+}
+function bgmDisarmUnlock() {
+  if (!bgm.listenersOn) return; bgm.listenersOn = false;
+  BGM_UNLOCK_EVENTS.forEach((ev) => window.removeEventListener(ev, bgmUnlockHandler, true));
+}
+async function bgmTryStart(opts = {}) {
+  if (bgm.userMuted && !opts.force) { bgmApplyUI(); return 'muted'; }
+  if (opts.key && PASS_PRESETS[opts.key]) bgm.key = opts.key;
+  if (!bgm.key || !PASS_PRESETS[bgm.key]) bgm.key = BGM_DEFAULT_KEY;
+  if (!pass._ensure()) { bgm.state = 'unsupported'; bgmApplyUI(); return 'unsupported'; }
+  let running = pass.ctx.state === 'running';
+  if (!running) {
+    try { await Promise.race([pass.ctx.resume().catch(() => {}), bgmSleep(260)]); } catch (e) {}
+    running = pass.ctx.state === 'running';
+  }
+  if (!running) { bgm.state = 'pending'; bgmArmUnlock(); bgmApplyUI(); return 'pending'; }
+  bgmDisarmUnlock();
+  try { audio.setOn(true).catch(() => {}); } catch (e) {}
+  let ok = false;
+  try { ok = await pass.start(bgm.key); } catch (e) { ok = false; }
+  if (ok && pass.on) {
+    bgm.state = 'playing';
+    bgmEnsureRipple();
+    bgmApplyUI();
+    if (opts.toast) toast('🎵 합격 주파수 ' + PASS_PRESETS[pass.key].hz + ' — 소리가 흘러요', 3000);
+    return 'playing';
+  }
+  bgm.state = 'pending'; bgmArmUnlock(); bgmApplyUI();
+  return 'pending';
+}
+async function bgmMuteAll() {
+  bgm.userMuted = true; bgm.state = 'muted';
+  bgmDisarmUnlock();
+  try { pass.stop(); } catch (e) {}
+  try { await audio.setOn(false); } catch (e) {}
+  bgmApplyUI();
+}
+async function initBgm() {
+  bgm.state = 'pending';
+  bgmApplyUI();
+  const res = await bgmTryStart({});
+  window.__bgmFirstTry = res;
+  return res;
+}
+
 function renderFreqPresets() {
   const el = $('#fpPresets'); if (!el) return;
   el.innerHTML = Object.entries(PASS_PRESETS).map(([k, p]) => `<button type="button" class="fp-btn" data-key="${k}" aria-pressed="false"><span class="hz">${p.hz}</span><span class="fp-tx"><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.desc)}</small></span></button>`).join('');
@@ -3877,24 +4079,30 @@ function renderFreqPresets() {
 function syncFreqUI() {
   const on = pass.on, key = pass.key; const fab = $('#freqFab'), panel = $('#freqPanel');
   if (!fab) return;
-  fab.classList.toggle('playing', on); panel.classList.toggle('playing', on);
-  $('#freqFabTxt').textContent = on ? PASS_PRESETS[key].hz + ' · ' + PASS_PRESETS[key].name : '합격 주파수';
-  $('#fpNow').textContent = on ? PASS_PRESETS[key].hz + ' 재생 중' : 'OFF';
-  $('#fpVizTxt').textContent = on ? (PASS_PRESETS[key].hz + ' — ' + PASS_PRESETS[key].desc) : '기분 전환 · 집중 · 합격 기원용';
+  const pending = !on && bgmPending();
+  fab.classList.toggle('playing', on);
+  fab.classList.toggle('pending', pending);
+  fab.classList.toggle('muted', !on && !pending && bgm.userMuted);
+  panel.classList.toggle('playing', on);
+  $('#freqFabTxt').textContent = on ? '🎵 ON' : (pending ? '🎵 소리 켜기' : '🔇 OFF');
+  $('#fpNow').textContent = on ? PASS_PRESETS[key].hz + ' 재생 중' : (pending ? '🎵 소리 켜기' : '🔇 OFF');
+  $('#fpVizTxt').textContent = on ? (PASS_PRESETS[key].hz + ' — ' + PASS_PRESETS[key].desc) : (pending ? '화면을 터치하면 합격 주파수가 흘러요' : '기분 전환 · 집중 · 합격 기원용');
   $$('#fpPresets .fp-btn').forEach((b) => { const active = on && b.dataset.key === key; b.classList.toggle('on', active); b.setAttribute('aria-pressed', String(active)); });
 }
 function initFreqUI() {
-  renderFreqPresets(); syncFreqUI();
-  $('#freqFab').addEventListener('click', () => { const p = $('#freqPanel'); const willOpen = p.hidden; p.hidden = !willOpen; $('#freqFab').setAttribute('aria-expanded', String(willOpen)); audio.tap(); });
+  renderFreqPresets(); bgmApplyUI();
+  $('#freqFab').addEventListener('click', () => { const p = $('#freqPanel'); const willOpen = p.hidden; p.hidden = !willOpen; $('#freqFab').setAttribute('aria-expanded', String(willOpen)); audio.tap(); bgmApplyUI(); });
   $('#fpPresets').addEventListener('click', async (e) => {
     const b = e.target.closest('.fp-btn'); if (!b) return;
-    const ok = await pass.toggle(b.dataset.key); syncFreqUI();
-    if (pass.on) {
-      toast('🎧 ' + PASS_PRESETS[pass.key].hz + ' — ' + PASS_PRESETS[pass.key].name + ' (기분 전환·집중·합격 기원용 사운드)', 3200);
-      if (!freqRippleT) freqRippleT = setInterval(() => { if (pass.on && !cinema.active) addWaterRipple(0, 0.3, 0.5); }, 1500);
-    } else if (!ok && b.dataset.key) toast('이 브라우저에서는 소리를 낼 수 없어요 🔇');
+    const key = b.dataset.key;
+    bgm.unlockedAt = -1e9; bgmDisarmUnlock();
+    if (pass.on && pass.key === key) { await bgmMuteAll(); toast('■ 사운드를 멈췄어요'); return; }
+    bgm.userMuted = false;
+    const res = await bgmTryStart({ force: true, key });
+    if (res === 'playing') toast('🎧 ' + PASS_PRESETS[pass.key].hz + ' — ' + PASS_PRESETS[pass.key].name + ' (기분 전환·집중·합격 기원용 사운드)', 3200);
+    else if (res !== 'pending') toast('이 브라우저에서는 소리를 낼 수 없어요 🔇');
   });
-  $('#fpStop').addEventListener('click', () => { pass.stop(); syncFreqUI(); toast('■ 사운드를 멈췄어요'); });
+  $('#fpStop').addEventListener('click', async () => { bgm.unlockedAt = -1e9; bgmDisarmUnlock(); await bgmMuteAll(); toast('■ 사운드를 멈췄어요'); });
   $('#fpVol').addEventListener('input', (e) => { pass.setVolume(Number(e.target.value) / 100); });
 }
 
@@ -4411,16 +4619,25 @@ function updateDdays() {
   $$('#contestList .dday').forEach((el) => { const info = ddayInfo(el.dataset.deadline, now); el.textContent = info.label; el.className = 'dday ' + info.cls; el.title = info.label; });
 }
 async function onSoundToggle() {
-  const btn = $('#soundBtn'); const next = !audio.on;
-  const ok = await audio.setOn(next);
-  const on = next && ok;
-  btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on));
-  $('#soundIcon').textContent = on ? '🔊' : '🔇';
-  $('#soundLabel').textContent = on ? '사운드 ON' : '사운드 OFF';
-  $('#soundLabelShort').textContent = on ? 'ON' : 'OFF';
-  btn.setAttribute('aria-label', on ? '사운드 끄기' : '사운드 켜기');
-  if (next && !ok) toast('이 브라우저에서는 소리를 낼 수 없어요 🔇');
-  else toast(on ? '🔊 밤 바람과 물결, 차임 소리를 켰어요' : '🔇 사운드를 껐어요');
+  const now = nowMs();
+  /* 첫 터치 해금 제스처가 이 탭에서 막 일어났다면, 끄지 않고 그대로 켜는 쪽으로 처리 */
+  if (bgm.unlockedAt > 0 && now - bgm.unlockedAt < 900) {
+    bgm.unlockedAt = -1e9;
+    bgmDisarmUnlock();
+    if (bgm.startPromise) { try { await bgm.startPromise; } catch (e) {} bgm.startPromise = null; }
+    if (audio.on || pass.on) { bgmApplyUI(); return; }
+    bgm.userMuted = false;
+    await bgmTryStart({ force: true });
+    bgmApplyUI();
+    return;
+  }
+  if (audio.on || pass.on) { await bgmMuteAll(); toast('🔇 소리를 껐어요'); return; }
+  bgm.userMuted = false; bgm.state = 'pending'; bgmDisarmUnlock();
+  const res = await bgmTryStart({ force: true });
+  bgmApplyUI();
+  if (res === 'unsupported') toast('이 브라우저에서는 소리를 낼 수 없어요 🔇');
+  else if (res === 'pending') toast('🎵 화면을 터치하면 합격 주파수가 흘러요');
+  else toast('🎵 합격 주파수와 마을 소리를 켰어요');
 }
 function openZone(zone, opts = {}) {
   if (!ZONES[zone]) return;
@@ -4509,6 +4726,7 @@ function initUI() {
   $('#shareCardBtn').addEventListener('click', (e) => { e.stopPropagation(); shareWishPostcard(); });
   $('#closeCinemaBtn').addEventListener('click', (e) => { e.stopPropagation(); closeCinema(); });
   initFreqUI();
+  initBgm();
   initMpUI();
   renderContest(); updateDdays(); renderWishList(); renderBamboo(); updateWishCount(false);
   setTimeout(hideHint, 9000);
@@ -4533,6 +4751,7 @@ function initThree() {
   buildLights(); buildSky(); buildMountains(); buildAtmosphere(); buildGround(); buildPond();
   buildIslandAltar(); buildBridge(); buildContestPavilion(); buildBambooPavilion(); buildBambooGrove(); buildBellTower();
   buildStoneLanterns(); buildTrees(); buildLotus(); buildFireflies(); buildPetals(); buildLanternSea(); buildAvatar();
+  npcInit();
   initControls();
   window.addEventListener('resize', onResize);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); });
@@ -4577,6 +4796,7 @@ function animate() {
   updateBell(t);
   updatePetals(dt, t);
   updateAvatar(dt, t);
+  updateNpcs(dt, t);
   mpTick(dt, t);
   updateFx(t);
   updateMarkers();
@@ -4628,6 +4848,11 @@ window.__wishVillage = {
   zoneScreen(zone) { const Z = ZONES[zone]; const v = new THREE.Vector3(Z.pos.x, GROUND_Y + 2.4, Z.pos.z).project(camera); return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight, z: v.z }; },
   state() { return { ready: !!window.__villageReady, wishes: state.wishes.count, wishItems: state.wishes.items.length, flying: anim.flying.length, contest: state.contest, cinema: { active: cinema.active, ended: cinema.ended, s: cinema.hero ? +(elapsed - cinema.t0).toFixed(2) : null }, freqOn: pass.on, bamboo: state.bamboo.items.length, activeZone, sheetOpen, cam: { tx: cam.cur.tx, ty: cam.cur.ty, tz: cam.cur.tz, theta: cam.cur.theta, phi: cam.cur.phi, radius: cam.cur.radius }, audioOn: audio.on, elapsed, frames: frameCount, bellAge: +(elapsed - bellAnim.t0).toFixed(2), avatar: { x: avatar.pos.x, z: avatar.pos.y, moving: avatar.moving }, render: renderer ? { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles } : null }; },
   avatarWalkTo: walkAvatarTo,
+  npc: { state: npcState, defs: NPC_DEFS },
+  bgm: {
+    state() { return { state: bgm.state, userMuted: bgm.userMuted, key: bgm.key, passOn: pass.on, passKey: pass.key, ctxState: pass.ctx ? pass.ctx.state : null, passOutGain: pass.out ? +pass.out.gain.value.toFixed(3) : null, audioOn: audio.on, audioCtxState: audio.ctx ? audio.ctx.state : null, fabText: (document.getElementById('freqFabTxt') || {}).textContent || '', fpNow: (document.getElementById('fpNow') || {}).textContent || '', soundText: (document.getElementById('soundLabel') || {}).textContent || '', tipShown: !!(document.getElementById('bgmTip') || { classList: { contains: () => false } }).classList.contains('show'), tipText: (document.getElementById('bgmTip') || {}).textContent || '', listenersOn: bgm.listenersOn, firstTry: window.__bgmFirstTry || null }; },
+    tryStart: bgmTryStart, mute: bgmMuteAll, init: initBgm,
+  },
   mp: {
     state: mpState, init: mpInit, publish: mpPublishPresence, setNick: mpSetNick,
     mockStart: mpMockStart, mockStop: mpMockStop, mockPeer: mpMockPeer, mockMove: mpMockMove,
